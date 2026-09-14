@@ -1,6 +1,7 @@
 package com.xxd.matrix.plugin
 
-import com.android.build.gradle.BaseExtension
+import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
@@ -22,11 +23,11 @@ class AndroidModulePlugin : Plugin<Project> {
                 pluginManager.apply(libs.findPlugin("android-library").get().get().pluginId)
             }
 
-            extensions.configure(BaseExtension::class.java) {
-                if (isModularize) {
-                        defaultConfig {
-                            // 当作为 application 运行时需要 application id
-                            applicationId = "com.xxd.${project.name}"
+            extensions.configure(CommonExtension::class.java) {
+                if (isModularize && this is ApplicationExtension) {
+                    defaultConfig {
+                        // 当作为 application 运行时需要 application id
+                        applicationId = "com.xxd.${project.name}"
                     }
                 }
 

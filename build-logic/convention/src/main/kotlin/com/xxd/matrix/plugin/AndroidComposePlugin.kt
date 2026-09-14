@@ -1,6 +1,6 @@
 package com.xxd.matrix.plugin
 
-import com.android.build.gradle.BaseExtension
+import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
@@ -33,7 +33,7 @@ class AndroidComposePlugin : Plugin<Project> {
     }
 
     private fun Project.configureCompose(libs: VersionCatalog) {
-        extensions.configure(BaseExtension::class.java) {
+        extensions.configure(CommonExtension::class.java) {
             buildFeatures.compose = true
 
             // kotlin 2.0后，这里必须丢弃
@@ -41,7 +41,7 @@ class AndroidComposePlugin : Plugin<Project> {
                 kotlinCompilerExtensionVersion = libs.findVersion("kotlinCompilerExtension").get().requiredVersion
             }*/
 
-            packagingOptions {
+            packaging {
                 resources {
                     excludes.add("/META-INF/{AL2.0,LGPL2.1}")
                 }

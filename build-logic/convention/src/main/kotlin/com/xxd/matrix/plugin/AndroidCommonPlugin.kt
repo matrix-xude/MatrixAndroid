@@ -1,6 +1,7 @@
 package com.xxd.matrix.plugin
 
-import com.android.build.gradle.BaseExtension
+import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -49,27 +50,35 @@ class AndroidCommonPlugin : Plugin<Project> {
     }
 
     private fun Project.configureAndroid(libs: VersionCatalog, extension: AndroidCommonExtension) {
-        extensions.configure(BaseExtension::class.java) {
-            compileSdkVersion(libs.findVersion("compileSdk").get().requiredVersion.toInt())
+        extensions.configure(CommonExtension::class.java) {
+            compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
+
+            // 【自动化 Namespace】基于目录结构生成唯一包名，如 :feature:login -> com.xxd.login
+            val modulePath = project.path.replace(":", ".").removePrefix(".")
+            val basePackage = "com.xxd"
+            val generatedNamespace =
+                if (modulePath.isNotEmpty()) "$basePackage.$modulePath" else basePackage
+
+            namespace = generatedNamespace
+
+            // 约束资源名字前缀
+            resourcePrefix = "${project.name}_"
 
             defaultConfig {
-                // 【自动化 Namespace】基于目录结构生成唯一包名，如 :feature:login -> com.xxd.login
-                val modulePath = project.path.replace(":", ".").removePrefix(".")
-                val basePackage = "com.xxd"
-                val generatedNamespace =
-                    if (modulePath.isNotEmpty()) "$basePackage.$modulePath" else basePackage
-
-                namespace = generatedNamespace
-
                 minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
-                targetSdk = libs.findVersion("targetSdk").get().requiredVersion.toInt()
-                versionCode = libs.findVersion("versionCode").get().requiredVersion.toInt()
-                versionName = libs.findVersion("versionName").get().requiredVersion
-
                 testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+            }
 
-                // 约束资源名字前缀
-                resourcePrefix("${project.name}_")
+            /**
+             * 对于 App 模块（如 :app）：条件成立，Kotlin 编译器会自动将 this Smart Cast 为 ApplicationExtension 类型，从而允许在该代码块中安全地设置 targetSdk、versionCode、versionName 和 applicationId。
+             * 对于 Library 模块（如 :common）：条件不成立，代码块被跳过，避免为 Library 模块设置不适用的配置。
+             */
+            if (this is ApplicationExtension) {
+                defaultConfig {
+                    targetSdk = libs.findVersion("targetSdk").get().requiredVersion.toInt()
+                    versionCode = libs.findVersion("versionCode").get().requiredVersion.toInt()
+                    versionName = libs.findVersion("versionName").get().requiredVersion
+                }
             }
 
             buildTypes {

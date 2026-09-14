@@ -74,6 +74,8 @@ litertlmAndroid = "0.10.0"
 [libraries]
 # Build Logic Helpers (For build-logic)
 android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "androidGradlePlugin" }
+# 用来查看 Android Gradle Plugin 的源码
+android-gradle-api = { group = "com.android.tools.build", name = "gradle-api", version.ref = "androidGradlePlugin" }
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 # 这是给插件代码用的 API 依赖（注意 group 和 name 与插件 ID 不同）
 kotlin-compose-compiler-gradle-plugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
