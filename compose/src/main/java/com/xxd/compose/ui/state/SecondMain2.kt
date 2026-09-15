@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xxd.compose.ui.state.domain.Level1
 import com.xxd.compose.ui.state.domain.Level2
 import com.xxd.compose.ui.state.domain.Level2Object
@@ -32,6 +34,7 @@ import com.xxd.compose.viewmodel.SecondViewModel
 @Composable
 fun SeekStableVM(viewModel: SecondViewModel) {
 
+    var state = viewModel.uiState.collectAsStateWithLifecycle()
 
     // 需要测试的数据
     var level1 by remember { viewModel.uiState2 }

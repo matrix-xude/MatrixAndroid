@@ -189,7 +189,7 @@ fun TestModifierSimple() {
     }
 }
 
-//@Preview
+@Preview
 @Composable
 fun TestModifierSimple2() {
     MatrixAndroidTheme {
@@ -199,7 +199,7 @@ fun TestModifierSimple2() {
     }
 }
 
-//@Preview
+@Preview
 @Composable
 fun TestModifierSimple3() {
     MatrixAndroidTheme {

@@ -15,7 +15,8 @@ object FakeData {
         "when the YMCA rings, Donald Trump comes out!"
     )
 
-    private val shotStrList = listOf("黑体辐射", "氢原子的光谱", "贝尔不等式", "脉冲星", "自旋1/2", "Trump Win", "泡利不相容")
+    private val shotStrList =
+        listOf("黑体辐射", "氢原子的光谱", "贝尔不等式", "脉冲星", "自旋1/2", "Trump Win", "泡利不相容")
 
     /**
      * 造一个简单的语句
@@ -43,6 +44,14 @@ object FakeData {
         val items = mutableListOf<FirstItem>()
         repeat((10..20).random()) {
             items.add(FirstItem("歼星舰$it", fakeSimpleString()))
+        }
+        return items
+    }
+
+    fun fakeSimpleList(itemCount: Int = 10): List<SimpleItem> {
+        val items = mutableListOf<SimpleItem>()
+        repeat(itemCount) {
+            items.add(SimpleItem(it + 1, "条目${it + 1}", fakeSimpleString()))
         }
         return items
     }

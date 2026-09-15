@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
+        android:name="com.xxd.common.base.BaseApplication"
         android:allowBackup="true"
         android:icon="@mipmap/compose_ic_launcher"
         android:label="@string/compose_app_name"

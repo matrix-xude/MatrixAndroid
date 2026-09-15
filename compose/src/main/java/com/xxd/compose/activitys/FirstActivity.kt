@@ -3,18 +3,16 @@ package com.xxd.compose.activitys
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
-import androidx.compose.ui.res.painterResource
-import com.xxd.common.util.toast.ToastUtil
-import com.xxd.compose.R
+import androidx.compose.ui.graphics.Color
 import com.xxd.compose.data.FakeData
+import com.xxd.compose.ui.lazy.ExpandableLazyColumn
 import com.xxd.compose.ui.lazy.FirstList
 import com.xxd.compose.ui.theme.MatrixAndroidTheme
 
@@ -26,11 +24,17 @@ import com.xxd.compose.ui.theme.MatrixAndroidTheme
 class FirstActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // 现代做法：一行代码开启全屏边缘到边缘绘制，由 Compose Insets 处理内边距
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+
         setContent {
             MatrixAndroidTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    FirstList(list = FakeData.fakeFirstList())
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Box(modifier = Modifier.padding(innerPadding)) {
+//                        FirstList(list = FakeData.fakeFirstList())
+                        ExpandableLazyColumn(title="测试展开列表", list = FakeData.fakeSimpleList(20))
+                    }
                 }
             }
         }

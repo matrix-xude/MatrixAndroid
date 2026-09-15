@@ -7,6 +7,8 @@ import com.xxd.compose.ui.state.domain.Level2
 import com.xxd.compose.ui.state.domain.Level2Object
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.update
 
 /**
  *    author : xxd
@@ -15,7 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 class SecondViewModel : ViewModel() {
 
-    // stateFlow创建数据源
+    // stateFlow创建数据源,纯 Kotlin 通用
     private val _uiState = MutableStateFlow(
         (Level1(
             name = "高大上",
@@ -26,7 +28,7 @@ class SecondViewModel : ViewModel() {
     )
     val uiState = _uiState.asStateFlow()
 
-    // State创建数据源
+    // State创建数据源, Compose 专用 , 不应该使用在ViewModel中，这里是示例
     var uiState2 = mutableStateOf(
         Level1(
             name = "高大上",
@@ -38,7 +40,6 @@ class SecondViewModel : ViewModel() {
         private set
 
     fun changeExpanded() {
-        // update方法线程安全
         uiState2.value = uiState2.value.run {
             copy(age = age + 1)
         }

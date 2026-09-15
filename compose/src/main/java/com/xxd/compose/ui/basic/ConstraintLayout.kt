@@ -118,7 +118,7 @@ fun UseConstraintLayout2() {
 
     BoxWithConstraints {
         val constraintSet = if (maxWidth > 300.dp)
-            convertConstraintSet(20.dp)
+            convertConstraintSet(50.dp)
         else
             convertConstraintSet(10.dp)
 

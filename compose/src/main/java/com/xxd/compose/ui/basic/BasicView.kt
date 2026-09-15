@@ -15,6 +15,7 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -101,7 +102,7 @@ fun ButtonSimple() {
                 .size(10.dp)
                 .background(Color.Yellow)
         )
-        Divider(
+        HorizontalDivider(
             thickness = 2.dp,
             color = Color.Red,
             modifier = Modifier
