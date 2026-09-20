@@ -15,10 +15,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.xxd.compose.R
 import com.xxd.compose.util.ColorUtil
+import kotlin.coroutines.EmptyCoroutineContext
 
 private fun printTag(str: String) {
     Log.d("xxd-effect", str)
@@ -37,6 +42,13 @@ private fun printTag(str: String) {
  */
 @Composable
 fun Effect1() {
+
+    val produceState = produceState(initialValue = 1) {
+        awaitDispose {
+            value = 2
+            Log.d("xxd-effect", "trace awaitDispose : $value")
+        }
+    }
 
     var key by remember {
         mutableIntStateOf(0)
@@ -76,6 +88,16 @@ fun Effect1() {
 
         SideEffect {
             Log.d("xxd-effect", "trace SideEffect : key1=$key")
+        }
+
+        /** rememberCoroutineScope() 并没有什么高深莫测的魔法，它做的事情剥离出来就是这三点：
+        1. 单纯缓存一个 Scope：在 Slot Table 里 remember 了一个 CoroutineScope，重组时不重复创建。
+        2. 连接协程树：它的 Job 是挂在 Compose 树父级 Job（applyCoroutineContext[Job]）下的子节点，整棵 UI 树如果销毁，它会被连带取消；同时继承调度器和硬件时钟。
+        3.绑定槽位生命周期：用 RememberObserver 包了一层，节点离开屏幕触发 onForgotten() 时，自动调用一次 scope.cancel() 兜底。
+         */
+        val rememberCoroutineScope = rememberCoroutineScope {
+            Log.d("xxd-effect", "trace rememberCoroutineScope")
+            EmptyCoroutineContext
         }
 
         Text(

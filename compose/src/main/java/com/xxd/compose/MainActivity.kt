@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.xxd.compose.activitys.FirstActivity
+import com.xxd.compose.activitys.RecomposeActivity
 import com.xxd.compose.activitys.SecondActivity
 import com.xxd.compose.activitys.ThirdActivity
 import com.xxd.compose.ui.basic.CustomFirstBaseline
@@ -56,6 +57,10 @@ fun Greeting() {
 
         CustomText(text = "Third Activity") {
             context.startActivity(Intent(context, ThirdActivity::class.java))
+        }
+
+        CustomText(text = "Recompose Activity") {
+            context.startActivity(Intent(context, RecomposeActivity::class.java))
         }
     }
 }

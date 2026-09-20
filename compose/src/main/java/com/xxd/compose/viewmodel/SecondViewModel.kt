@@ -1,6 +1,7 @@
 package com.xxd.compose.viewmodel
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import com.xxd.compose.ui.state.domain.Level1
 import com.xxd.compose.ui.state.domain.Level2

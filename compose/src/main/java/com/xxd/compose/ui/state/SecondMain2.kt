@@ -34,7 +34,7 @@ import com.xxd.compose.viewmodel.SecondViewModel
 @Composable
 fun SeekStableVM(viewModel: SecondViewModel) {
 
-    var state = viewModel.uiState.collectAsStateWithLifecycle()
+    val state = viewModel.uiState.collectAsStateWithLifecycle()
 
     // 需要测试的数据
     var level1 by remember { viewModel.uiState2 }

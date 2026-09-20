@@ -19,7 +19,7 @@ import com.xxd.compose.ui.theme.MatrixAndroidTheme
 /**
  *    author : xxd
  *    date   : 2024/3/5
- *    desc   : 测试基础控件
+ *    desc   : 测试基础布局、控件等
  */
 class FirstActivity : ComponentActivity() {
 

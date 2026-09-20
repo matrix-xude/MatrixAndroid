@@ -12,7 +12,6 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/compose_app_name"
             android:theme="@style/Theme.MatrixAndroid">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,6 +23,7 @@
         <activity android:name=".activitys.FirstActivity"/>
         <activity android:name=".activitys.SecondActivity"/>
         <activity android:name=".activitys.ThirdActivity"/>
+        <activity android:name=".activitys.RecomposeActivity"/>
     </application>
 
 </manifest>
