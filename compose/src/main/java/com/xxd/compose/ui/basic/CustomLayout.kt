@@ -31,14 +31,14 @@ fun MyCustomLayout(
     content: @Composable () -> Unit
 ) {
     Layout(modifier = modifier, content = content) { measurables: List<Measurable>, constraints: Constraints ->
-        val placeables = measurables.map {
+        val placeable = measurables.map {
             it.measure(constraints)
         }
 
         layout(constraints.maxWidth, constraints.maxHeight) {
             var yPosition = 0
 
-            placeables.forEach {
+            placeable.forEach {
                 it.place(0, yPosition)
                 yPosition += it.height
             }
@@ -55,14 +55,14 @@ fun MyCustomLayout2(
     Layout(modifier = modifier, content = content, measurePolicy = object : MeasurePolicy {
 
         override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
-            val placeables = measurables.map {
+            val placeable = measurables.map {
                 it.measure(constraints)
             }
 
             return layout(constraints.maxWidth, constraints.maxHeight) {
                 var yPosition = 0
 
-                placeables.forEach {
+                placeable.forEach {
                     it.place(0, yPosition)
                     yPosition += it.height
                 }

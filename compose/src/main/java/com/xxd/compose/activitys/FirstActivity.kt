@@ -32,7 +32,6 @@ class FirstActivity : ComponentActivity() {
             MatrixAndroidTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Box(modifier = Modifier.padding(innerPadding)) {
-//                        FirstList(list = FakeData.fakeFirstList())
                         ExpandableLazyColumn(title="测试展开列表", list = FakeData.fakeSimpleList(20))
                     }
                 }

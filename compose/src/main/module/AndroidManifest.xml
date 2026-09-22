@@ -24,6 +24,7 @@
         <activity android:name=".activitys.SecondActivity"/>
         <activity android:name=".activitys.ThirdActivity"/>
         <activity android:name=".activitys.RecomposeActivity"/>
+        <activity android:name=".activitys.StaggeredGridActivity"/>
     </application>
 
 </manifest>

@@ -18,12 +18,48 @@ object FakeData {
     private val shotStrList =
         listOf("黑体辐射", "氢原子的光谱", "贝尔不等式", "脉冲星", "自旋1/2", "Trump Win", "泡利不相容")
 
+    // 长度不一的String,方便测试瀑布流
+    val randomStr = listOf(
+        "量子力学是一门简单的微观科学",
+        "彭齐亚斯、威尔逊发现了微波背景辐射",
+        "托勒密创建了一个套以地球为中心的天体运动计算方法，并统治了天文学1000多年",
+        "雷达的反射波强弱与物体的面积大小无关，而与表面积的形状有关",
+        "when the YMCA rings, Donald Trump comes out!",
+        "黑体辐射",
+        "氢原子的光谱",
+        "贝尔不等式",
+        "脉冲星",
+        "自旋1/2",
+        "Trump Win",
+        "泡利不相容",
+        "传统 View 最致命的性能杀手是 “二次测量”（Double Taxation），比如 RelativeLayout 或带有 layout_weight 的 LinearLayout，子 View 经常需要被 measure() 两次甚至多次，导致深层嵌套时计算量呈指数级暴增（O(2^N)）。"
+    )
+
     /**
      * 造一个简单的语句
      */
     fun fakeSimpleString(): String {
         val random = (simpleStr.indices).random()
         return simpleStr[random]
+    }
+
+    /**
+     * 造一个简单的列表
+     */
+    fun fakeSimpleList(itemCount: Int = 10): List<SimpleItem> {
+        val items = mutableListOf<SimpleItem>()
+        repeat(itemCount) {
+            items.add(SimpleItem(it + 1, "条目${it + 1}", fakeSimpleString()))
+        }
+        return items
+    }
+
+    fun fakeRandomStringList(itemCount: Int = 10): List<String> {
+        val items = mutableListOf<String>()
+        repeat(itemCount) {
+            items.add(randomStr[(randomStr.indices).random()])
+        }
+        return items
     }
 
     /**
@@ -48,13 +84,7 @@ object FakeData {
         return items
     }
 
-    fun fakeSimpleList(itemCount: Int = 10): List<SimpleItem> {
-        val items = mutableListOf<SimpleItem>()
-        repeat(itemCount) {
-            items.add(SimpleItem(it + 1, "条目${it + 1}", fakeSimpleString()))
-        }
-        return items
-    }
+
 }
 
 

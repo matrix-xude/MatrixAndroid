@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.state
+package com.xxd.compose.ui.seek
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
