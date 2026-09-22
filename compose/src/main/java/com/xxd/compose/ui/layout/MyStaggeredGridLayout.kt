@@ -9,6 +9,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Measurable
@@ -89,9 +91,9 @@ fun MyStaggeredGridLayout(modifier: Modifier = Modifier, columnCount: Int = 2, c
 @Composable
 fun MyStaggeredGridLayoutTest(modifier: Modifier) {
 
-    val list = FakeData.fakeRandomStringList(30)
+    val list = rememberSaveable("MyStaggeredGridLayoutTest") { FakeData.fakeRandomStringList(30) }
 
-    MyStaggeredGridLayout(modifier) {
+    MyStaggeredGridLayout(modifier, 3) {
         list.forEach { str ->
             Column(
                 modifier = Modifier
