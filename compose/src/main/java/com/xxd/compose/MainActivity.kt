@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -14,6 +15,7 @@ import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,8 +30,8 @@ import com.xxd.compose.activitys.RecomposeActivity
 import com.xxd.compose.activitys.SecondActivity
 import com.xxd.compose.activitys.StaggeredGridActivity
 import com.xxd.compose.activitys.ThirdActivity
-import com.xxd.compose.ui.basic.CustomFirstBaseline
-import com.xxd.compose.ui.layout.MyStaggeredGridLayout
+import com.xxd.compose.data.FakeData
+import com.xxd.compose.ui.lazy.ExpandableLazyColumn
 import com.xxd.compose.ui.theme.MatrixAndroidTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,9 +39,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MatrixAndroidTheme {
-                // A surface container using the 'background' color from the theme
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    Greeting()
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    // A surface container using the 'background' color from the theme
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        Greeting()
+                    }
                 }
             }
         }
@@ -48,9 +57,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting() {
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .verticalScroll(ScrollState(0))) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(ScrollState(0))
+    ) {
         val context = LocalContext.current
 
         CustomText(text = "First Activity") {
