@@ -37,7 +37,7 @@ import com.xxd.compose.util.ColorUtil
  *    date   : 2026/9/20
  *    desc   : 探寻重组 - 测试 compose 重组与跳过（Skipping）机制
  */
-class SeekRecompose {
+class RecomposeSeek {
 
     fun onMethodReferenceClick() {
         // 用于测试方法引用的示例方法
@@ -75,7 +75,7 @@ data class ExplicitImmutableData(val tags: List<String>)
 // -----------------------------------------------------------------------------
 
 @Composable
-fun SeekRecomposeScreen(modifier: Modifier = Modifier) {
+fun RecomposeSeekScreen(modifier: Modifier = Modifier) {
     // 1. 父组件状态：用于触发父组件重组
     var parentTrigger by remember { mutableIntStateOf(0) }
 
@@ -98,7 +98,7 @@ fun SeekRecomposeScreen(modifier: Modifier = Modifier) {
     val isMoreThan5 by remember { derivedStateOf { parentTrigger > 5 } }
 
     // 8. 辅助类实例，用于测试方法引用
-    val helperInstance = remember { SeekRecompose() }
+    val helperInstance = remember { RecomposeSeek() }
 
     Column(
         modifier = modifier.fillMaxSize()

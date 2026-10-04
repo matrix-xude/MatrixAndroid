@@ -84,9 +84,6 @@ fun DrawAPIDemoScreen() {
 
         // 4. 调用原生 Android Canvas API
         NativeCanvasSection()
-
-        // 5. 3D 翻折卡片自定义组件
-        FoldedCardSection()
     }
 }
 
@@ -668,42 +665,6 @@ private fun NativeCanvasSection() {
                     }
                 }
         )
-    }
-}
-
-// ============================================================================
-// 5. 3D 翻折卡片自定义组件演示
-// ============================================================================
-
-@Composable
-private fun FoldedCardSection() {
-    DemoCard(title = "5. 3D 翻折卡片自定义组件 (FoldedCard3D)") {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                text = "利用 graphicsLayer、3D 相机透视与动态折痕阴影实现的 3D 翻折卡片，支持手势拖拽与点击开合。",
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color.DarkGray
-            )
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(230.dp)
-                    .background(Color(0xFF181824), RoundedCornerShape(12.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                InteractiveFoldedCard3D(
-                    modifier = Modifier.size(240.dp, 150.dp),
-                    initialFolded = false,
-                    maxFoldAngle = 135f
-                ) {
-                    VipPassCardSample(modifier = Modifier.fillMaxSize())
-                }
-            }
-        }
     }
 }
 

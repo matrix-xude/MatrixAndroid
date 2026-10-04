@@ -737,6 +737,21 @@ private fun ParentDataAndLayoutIdSection() {
 val CustomCenterLine = HorizontalAlignmentLine { old, new -> max(old, new) }
 
 /**
+ * 为组件提供自定义 CustomCenterLine 对齐线的 Modifier 扩展
+ */
+fun Modifier.customCenterLine(lineProvider: (height: Int) -> Int = { it / 2 }): Modifier =
+    this.layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        layout(
+            width = placeable.width,
+            height = placeable.height,
+            alignmentLines = mapOf(CustomCenterLine to lineProvider(placeable.height))
+        ) {
+            placeable.placeRelative(0, 0)
+        }
+    }
+
+/**
  * 使用 CustomCenterLine 在垂直方向对齐高度不同的组件
  */
 @Composable
@@ -748,7 +763,9 @@ fun AlignmentLineDemoLayout(
         content = content,
         modifier = modifier
     ) { measurables, constraints ->
-        val placeables = measurables.map { it.measure(constraints) }
+        // 解绑最小宽高约束，允许子组件按自身的 size 测量，防止被 fillMaxWidth 强制撑满
+        val childConstraints = constraints.copy(minWidth = 0, minHeight = 0)
+        val placeables = measurables.map { it.measure(childConstraints) }
 
         val centerLines = placeables.map { placeable ->
             val line = placeable[CustomCenterLine]
@@ -757,9 +774,11 @@ fun AlignmentLineDemoLayout(
         val maxCenterLine = centerLines.maxOrNull() ?: 0
 
         val totalWidth = placeables.sumOf { it.width }
-        val maxHeight = placeables.maxOfOrNull { it.height } ?: 0
+        val totalHeight = placeables.mapIndexed { index, placeable ->
+            (maxCenterLine - centerLines[index]) + placeable.height
+        }.maxOrNull() ?: 0
 
-        layout(totalWidth, maxHeight, alignmentLines = mapOf(CustomCenterLine to maxCenterLine)) {
+        layout(totalWidth, totalHeight, alignmentLines = mapOf(CustomCenterLine to maxCenterLine)) {
             var x = 0
             placeables.forEachIndexed { index, placeable ->
                 val line = centerLines[index]
@@ -792,6 +811,7 @@ private fun AlignmentAndObserverSection() {
                 Box(
                     modifier = Modifier
                         .size(60.dp, 30.dp)
+                        .customCenterLine { height -> height / 2 }
                         .background(Color(0xFFAB47BC)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -801,6 +821,7 @@ private fun AlignmentAndObserverSection() {
                 Box(
                     modifier = Modifier
                         .size(80.dp, 50.dp)
+                        .customCenterLine { height -> height / 2 }
                         .background(Color(0xFF8E24AA)),
                     contentAlignment = Alignment.Center
                 ) {

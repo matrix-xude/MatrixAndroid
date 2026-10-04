@@ -4,16 +4,15 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.ScrollState
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -25,18 +24,30 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.xxd.compose.activitys.FirstActivity
-import com.xxd.compose.activitys.RecomposeActivity
 import com.xxd.compose.activitys.SecondActivity
-import com.xxd.compose.activitys.StaggeredGridActivity
 import com.xxd.compose.activitys.ThirdActivity
 import com.xxd.compose.data.FakeData
+import com.xxd.compose.ui.draw.DrawAPIDemoScreen
+import com.xxd.compose.ui.draw.FoldedCardDemoScreen
+import com.xxd.compose.ui.draw.MyCustomViewPreview
+import com.xxd.compose.ui.layout.LayoutAPIDemoScreen
+import com.xxd.compose.ui.layout.MyStaggeredGridLayoutTest
 import com.xxd.compose.ui.lazy.ExpandableLazyColumn
+import com.xxd.compose.ui.seek.RecomposeSeekScreen
+import com.xxd.compose.ui.seek.RememberSeek
+import com.xxd.compose.ui.seek.SnapShotDemoScreen
 import com.xxd.compose.ui.theme.MatrixAndroidTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // 现代做法：一行代码开启全屏边缘到边缘绘制，由 Compose Insets 处理内边距
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+
         setContent {
             MatrixAndroidTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -55,33 +66,81 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+val list = listOf("RememberSeek","SnapShotSeek","RecomposeSeek","ExpandableLazyColumn","LayoutAPI","MyStaggeredGridLayout","DrawAPI","MyCustomView","FoldedCard3D.kt")
+
 @Composable
 fun Greeting() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(ScrollState(0))
+    val navController = rememberNavController()
+    NavHost(
+        navController = navController,
+        startDestination = "home"
     ) {
-        val context = LocalContext.current
-
-        CustomText(text = "First Activity") {
-            context.startActivity(Intent(context, FirstActivity::class.java))
+        composable("home") {
+            HomeScreen(
+                items = list,
+                onItemClick = { route ->
+                    navController.navigate(route)
+                }
+            )
         }
-
-        CustomText(text = "Second Activity") {
-            context.startActivity(Intent(context, SecondActivity::class.java))
+        composable("RememberSeek") {
+            RememberSeek()
         }
-
-        CustomText(text = "Third Activity") {
-            context.startActivity(Intent(context, ThirdActivity::class.java))
+        composable("SnapShotSeek") {
+            SnapShotDemoScreen()
         }
-
-        CustomText(text = "Recompose Activity") {
-            context.startActivity(Intent(context, RecomposeActivity::class.java))
+        composable("RecomposeSeek") {
+            RecomposeSeekScreen()
         }
+        composable("ExpandableLazyColumn") {
+            ExpandableLazyColumn(title = "展开测试", list = FakeData.fakeSimpleList(20))
+        }
+        composable("LayoutAPI") {
+            LayoutAPIDemoScreen()
+        }
+        composable("MyStaggeredGridLayout") {
+            MyStaggeredGridLayoutTest(modifier = Modifier)
+        }
+        composable("DrawAPI") {
+            DrawAPIDemoScreen()
+        }
+        composable("MyCustomView") {
+            MyCustomViewPreview()
+        }
+        composable("FoldedCard3D.kt") {
+            FoldedCardDemoScreen()
+        }
+    }
+}
 
-        CustomText(text = "My StaggeredGrid Activity") {
-            context.startActivity(Intent(context, StaggeredGridActivity::class.java))
+@Composable
+fun HomeScreen(
+    items: List<String>,
+    onItemClick: (String) -> Unit
+) {
+    val context = LocalContext.current
+    LazyColumn(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        item {
+            CustomText(text = "First Activity") {
+                context.startActivity(Intent(context, FirstActivity::class.java))
+            }
+        }
+        item {
+            CustomText(text = "Second Activity") {
+                context.startActivity(Intent(context, SecondActivity::class.java))
+            }
+        }
+        item {
+            CustomText(text = "Third Activity") {
+                context.startActivity(Intent(context, ThirdActivity::class.java))
+            }
+        }
+        items(items) { item ->
+            CustomText(text = item) {
+                onItemClick(item)
+            }
         }
     }
 }
@@ -103,7 +162,6 @@ private fun Modifier.custom(block: () -> Unit) =
         .background(Color.Cyan)
         .padding(start = 10.dp, end = 10.dp, top = 5.dp, bottom = 5.dp)
 
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
@@ -111,18 +169,3 @@ fun GreetingPreview() {
         Greeting()
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
