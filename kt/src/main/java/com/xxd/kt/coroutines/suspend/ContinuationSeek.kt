@@ -36,6 +36,7 @@ class ContinuationSeek {
             it.resume(1)
         }.apply { start() }
 
+        // 监听CancellableContinuation的取消事件
         it.invokeOnCancellation {
             thread.interrupt()
         }

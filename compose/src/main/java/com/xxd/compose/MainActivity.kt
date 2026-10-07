@@ -37,6 +37,8 @@ import com.xxd.compose.ui.draw.MyCustomViewPreview
 import com.xxd.compose.ui.layout.LayoutAPIDemoScreen
 import com.xxd.compose.ui.layout.MyStaggeredGridLayoutTest
 import com.xxd.compose.ui.lazy.ExpandableLazyColumn
+import com.xxd.compose.ui.modifier.GestureEntrance
+import com.xxd.compose.ui.modifier.TestMyDraggableBadge
 import com.xxd.compose.ui.seek.RecomposeSeekScreen
 import com.xxd.compose.ui.seek.RememberSeek
 import com.xxd.compose.ui.seek.SnapShotDemoScreen
@@ -66,7 +68,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-val list = listOf("RememberSeek","SnapShotSeek","RecomposeSeek","ExpandableLazyColumn","LayoutAPI","MyStaggeredGridLayout","DrawAPI","MyCustomView","FoldedCard3D.kt")
+val list = listOf("RememberSeek","SnapShotSeek","RecomposeSeek","ExpandableLazyColumn","LayoutAPI","MyStaggeredGridLayout","DrawAPI","MyCustomView",
+    "FoldedCard3D","GestureEntrance","TestMyDraggableBadge")
 
 @Composable
 fun Greeting() {
@@ -107,8 +110,14 @@ fun Greeting() {
         composable("MyCustomView") {
             MyCustomViewPreview()
         }
-        composable("FoldedCard3D.kt") {
+        composable("FoldedCard3D") {
             FoldedCardDemoScreen()
+        }
+        composable("GestureEntrance") {
+            GestureEntrance()
+        }
+        composable("TestMyDraggableBadge") {
+            TestMyDraggableBadge()
         }
     }
 }
