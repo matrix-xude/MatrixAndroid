@@ -170,6 +170,7 @@ easypopup = { group = "com.github.zyyoona7", name = "EasyPopup", version.ref = "
 brvah = { group = "com.github.CymChad", name = "BaseRecyclerViewAdapterHelper", version.ref = "brvah" }
 banner = { group = "io.github.youth5201314", name = "banner", version.ref = "banner" }
 magicIndicator = { group = "com.github.hackware1993", name = "MagicIndicator", version.ref = "magicIndicator" }
+# SmartRefreshLayout View体系下常用 (核心手势与下拉逻辑 + 内置常见样式的 Header/Footer 扩展（如经典箭头、水滴等）)
 refresh-layout-kernel = { group = "io.github.scwang90", name = "refresh-layout-kernel", version.ref = "refreshLayout" }
 refresh-header-classics = { group = "io.github.scwang90", name = "refresh-header-classics", version.ref = "refreshLayout" }
 

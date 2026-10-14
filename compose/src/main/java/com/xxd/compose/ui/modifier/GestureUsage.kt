@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -24,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.changedToUp
@@ -34,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.xxd.common.util.toast.ToastUtil
 import kotlin.math.roundToInt
 
 /**
@@ -75,7 +78,7 @@ fun SimplePress() {
 
 // 通用全向拖拽（包含拖拽开始、移动、结束与取消）
 @Composable
-fun SimpleDrag(count : Int) {
+fun SimpleDrag(count: Int) {
     var offsetX by remember { mutableFloatStateOf(0f) }
     var offsetY by remember { mutableFloatStateOf(0f) }
 
@@ -110,6 +113,9 @@ fun SimpleDrag(count : Int) {
                         offsetY += dragAmount.y
                     }
                 )
+            }
+            .clickable{
+                ToastUtil.showToast("哈哈")
             }
     )
 }
@@ -157,10 +163,12 @@ fun SimpleRawDrag() {
                                 change.changedToDown() -> {
                                     println("手指按下: ID=$fingerId, 坐标=$currentPos")
                                 }
+
                                 change.pressed && change.positionChanged() -> {
                                     println("手指移动: ID=$fingerId, 偏移=${change.positionChange()}")
                                     change.consume()
                                 }
+
                                 change.changedToUp() -> {
                                     println("手指离开: ID=$fingerId")
                                 }
@@ -177,30 +185,40 @@ fun TestSimpleDrag() {
 
     var count by remember { mutableIntStateOf(0) }
 
+    // 多包裹一层，证明compose中offset可以突破父布局约束,并且默认不裁剪视图
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .background(Color.White),
-        contentAlignment = Alignment.Center
+            .fillMaxSize()
+            .padding(60.dp)
     ) {
-        Text(
-            text = "点击我复原:$count",
-            fontWeight = FontWeight.Bold,
-            fontSize = 16.sp,
+        Box(
             modifier = Modifier
-                .background(
-                    color = Color(0xFFFF2200),
-                    shape = RoundedCornerShape(size = 5.dp)
-                )
-                .border(width = 2.dp, color = Color.Black, shape = RoundedCornerShape(size = 5.dp))
-                .clickable {
-                    count++
-                }
-                .padding(8.dp)
-                .align(Alignment.TopStart)
-        )
-        SimpleDrag(count)
+                .fillMaxSize()
+                // .clipToBounds()   // 加上这一行才能裁剪超出父布局的视图
+                .background(Color.Yellow),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "点击我复原:$count",
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+                modifier = Modifier
+                    .background(
+                        color = Color(0xFFFF2200),
+                        shape = RoundedCornerShape(size = 5.dp)
+                    )
+                    .border(width = 2.dp, color = Color.Black, shape = RoundedCornerShape(size = 5.dp))
+                    .clickable {
+                        count++
+                    }
+                    .padding(8.dp)
+                    .align(Alignment.TopStart)
+            )
+            SimpleDrag(count)
+        }
+
     }
+
 }
 
 @Composable

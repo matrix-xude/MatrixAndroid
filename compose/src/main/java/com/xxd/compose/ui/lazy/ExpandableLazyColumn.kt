@@ -67,7 +67,7 @@ fun ExpandableLazyColumn(title: String, list: List<SimpleItem> = emptyList()) {
             .padding(0.dp)
     ) {
 
-        // 所有支持Snapshot的数据，底层都必须实现StateObject 接口，查看mutableStateOf，mutableStateListOf 返回对象都实现了该接口
+        // 所有支持Snapshot的数据，底层都必须实现 StateObject 接口，查看mutableStateOf，mutableStateListOf 返回对象都实现了该接口
         var isExpanded by remember { mutableStateOf(true) }
         val expandedItemIds = remember { (mutableStateListOf<Int>()) }
 
