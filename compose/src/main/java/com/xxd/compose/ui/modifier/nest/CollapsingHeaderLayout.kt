@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +26,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Velocity
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
@@ -42,15 +45,38 @@ import kotlin.math.roundToInt
 
 
 // ==========================================
-// 1. ParentData 定义与 Scope
+// 1. 数据结构与 State 抽离（状态提升，解耦测量）
 // ==========================================
 
-// 1. 定义子节点的行为数据结构（支持扩展传参）
+// ParentData
 data class CollapsingChildData(
     val isPinned: Boolean = false, // 是否常驻吸顶
 )
 
-// 2. 定义专门的 Scope 接口（限制修饰符作用域，类似 RowScope）
+@Stable
+class CollapsingHeaderState {
+    var headerOffsetPx by mutableFloatStateOf(0f)
+        private set
+
+    var maxScrollOffsetPx by mutableFloatStateOf(0f)
+        internal set
+
+    var minHeaderHeightPx by mutableFloatStateOf(0f)
+        internal set
+
+    val progress: Float
+        get() = if (maxScrollOffsetPx > 0f) (-headerOffsetPx / maxScrollOffsetPx).coerceIn(0f, 1f) else 0f
+
+    fun updateOffset(delta: Float): Float {
+        val prev = headerOffsetPx
+        headerOffsetPx = (headerOffsetPx + delta).coerceIn(-maxScrollOffsetPx, 0f)
+        return headerOffsetPx - prev
+    }
+}
+
+// ==========================================
+// 2. CollapsingHeaderScope 接口与实现（限制修饰符作用域，类似 RowScope）
+// ==========================================
 interface CollapsingHeaderScope {
 
     /**
@@ -71,24 +97,8 @@ private class CollapsingHeaderScopeImpl(
     private val flingSpec: DecayAnimationSpec<Float> // 注入物理衰减规范
 ) : CollapsingHeaderScope {
 
-    // 辅助方法：逐帧分发单次滑动增量
-    private fun dispatchScrollDelta(delta: Float): Float {
-        // 1. 先触发 PreScroll（通知折叠 Header 自身或外层下拉刷新）
-        val preConsumed = dispatcher.dispatchPreScroll(
-            available = Offset(0f, delta),
-            source = NestedScrollSource.Fling // 标记来源为 Fling 惯性
-        )
-        val remainingAfterPre = delta - preConsumed.y
-
-        // 2. 将未消费的位移派发给 PostScroll（展开溢出时冒泡给外层）
-        dispatcher.dispatchPostScroll(
-            consumed = preConsumed,
-            available = Offset(0f, remainingAfterPre),
-            source = NestedScrollSource.Fling
-        )
-
-        return preConsumed.y
-    }
+    // 追踪当前运行的 Fling 协程任务，支持手指按下时打断动画
+    private var flingJob: Job? = null
 
     override fun Modifier.pin(): Modifier {
         return this then (CollapsingParentDataElement(CollapsingChildData(isPinned = true)))
@@ -108,7 +118,7 @@ private class CollapsingHeaderScopeImpl(
                     //    这里会自动触发父节点 Layout 上的 nestedScrollConnection.onPreScroll
                     //    折叠 offset 的更新完全由父节点 Connection 统一完成！
                     val preConsumed = dispatcher.dispatchPreScroll(Offset(0f, delta), NestedScrollSource.UserInput)
-                    val remainingAfterPre = delta - preConsumed.y
+                    val remaining = delta - preConsumed.y
 
                     // 2. 本地消费（无，Header本身不是LazyColumn这种自身需要消费的节点）
 
@@ -117,21 +127,24 @@ private class CollapsingHeaderScopeImpl(
                     //    父节点返回 Offset.Zero，多余位移自然顺着链路继续冒泡给外层的 PullToRefresh！
                     dispatcher.dispatchPostScroll(
                         consumed = preConsumed,
-                        available = Offset(0f, remainingAfterPre),
+                        available = Offset(0f, remaining),
                         source = NestedScrollSource.UserInput
                     )
                 },
+                onDragStarted = {
+                    // 手指按下瞬间取消之前的 Fling 动画，避免手势冲突
+                    flingJob?.cancel()
+                },
                 onDragStopped = { velocity ->
-                    coroutineScope.launch {
+                    flingJob = coroutineScope.launch {
                         // 1. 询问父级是否预拦截初速度（如 PullToRefresh）
                         val preConsumed = dispatcher.dispatchPreFling(Velocity(0f, velocity))
                         val leftVelocity = velocity - preConsumed.y
 
                         // 2. 自身处理剩余初速度
-                        if (abs(leftVelocity) > 200f) {
+                        if (abs(leftVelocity) > 100f) {
                             var lastValue = 0f
                             val animatable = Animatable(0f)
-                            val currentJob = coroutineContext.job
 
                             try {
                                 animatable.animateDecay(
@@ -158,12 +171,12 @@ private class CollapsingHeaderScopeImpl(
                                     // 3. 计算整条链路（Pre + Post）总共吃掉的位移
                                     val totalConsumedY = preConsumedDelta.y + postConsumedDelta.y
 
-                                    // 4. 只有当 Pre 和 Post 统统都不吃（已折叠到极限或完全展开），才算真正撞墙
-                                    if (totalConsumedY == 0f && abs(delta) > 0.5f) {
-                                        currentJob.cancel()
+                                    // 4. 只有当 Pre 和 Post 统统都不吃（已折叠到极限或完全展开），遇到边界无人消费且还有位移，提前终止动画
+                                    if (abs(totalConsumedY) < 0.01f && abs(delta) > 0.5f) {
+                                        cancel()
                                     }
                                 }
-                            } catch (e: CancellationException) {
+                            } catch (_: CancellationException) {
                                 // 动画正常结束或提前撞墙被取消
                             }
 
@@ -184,7 +197,7 @@ private class CollapsingHeaderScopeImpl(
     }
 }
 
-// 3. 实现 ParentDataModifier
+// 实现 ParentDataModifier
 private class CollapsingParentDataElement(val data: CollapsingChildData) : ParentDataModifier {
 
     override fun Density.modifyParentData(parentData: Any?): Any? {
@@ -197,12 +210,14 @@ private class CollapsingParentDataElement(val data: CollapsingChildData) : Paren
 }
 
 // ==========================================
-// 2. CollapsingHeaderLayout 主容器
+// 3. CollapsingHeaderLayout 主容器
 // ==========================================
 /**
  * 仿 CoordinatorLayout 折叠布局
  *
  * @param onProgressChange header折叠进度回调: (offsetPx: 负数偏移量, progress: 0f展开 -> 1f完全折叠)
+ * @param state 折叠逻辑封装进独立的 CollapsingHeaderState，测量 Lambda 内部直接修改 minHeaderHeightPx
+ *              会违反 Compose “Measure/Layout 阶段不建议写入 UI State” 的规则，容易引发额外帧调度与不可控重组
  * @param header 头部插槽 , 其中的子节点按照Box的方式布局
  *               提供 CollapsingHeaderScope，支持 .pin() 和 .parallax()）
  * @param content 内容插槽（通常为 LazyColumn 等滚动列表）
@@ -210,34 +225,21 @@ private class CollapsingParentDataElement(val data: CollapsingChildData) : Paren
 @Composable
 fun CollapsingHeaderLayout(
     modifier: Modifier = Modifier,
+    state: CollapsingHeaderState = remember { CollapsingHeaderState() },
     onProgressChange: ((offsetPx: Float, progress: Float) -> Unit)? = null,
     header: @Composable CollapsingHeaderScope.() -> Unit,
     content: @Composable () -> Unit
 ) {
     // 核心状态管理
-    var headerOffsetPx by remember { mutableFloatStateOf(0f) } // header当前偏移量
-    var maxScrollOffsetPx by remember { mutableFloatStateOf(0f) } // header可以滑动的高度
-    var minHeaderHeightPx by remember { mutableFloatStateOf(0f) } // header吸顶高度
     val currentOnProgressChange by rememberUpdatedState(onProgressChange)
-
-    // 内部更新偏移量并分发进度,返回消耗的偏移量
-    fun updateOffset(delta: Float): Float {
-        val prev = headerOffsetPx
-        headerOffsetPx = (headerOffsetPx + delta).coerceIn(-maxScrollOffsetPx, 0f)
-        val progress = if (maxScrollOffsetPx > 0f) -headerOffsetPx / maxScrollOffsetPx else 0f
-        currentOnProgressChange?.invoke(headerOffsetPx, progress)
-        return headerOffsetPx - prev
-    }
 
     val coroutineScope = rememberCoroutineScope()
     val headerDispatcher = remember { NestedScrollDispatcher() }
     // 获取系统默认的样条曲线衰减模型（基于当前屏幕密度 Density）
     val density = LocalDensity.current
-    val flingSpec = remember(density) {
-        splineBasedDecay<Float>(density)
-    }
+    val flingSpec = remember(density) { splineBasedDecay<Float>(density) }
     // 构造作用域实例
-    val headerScope = remember(headerDispatcher, coroutineScope) {
+    val headerScope = remember(headerDispatcher, coroutineScope, flingSpec) {
         CollapsingHeaderScopeImpl(
             dispatcher = headerDispatcher,
             coroutineScope = coroutineScope,
@@ -246,13 +248,14 @@ fun CollapsingHeaderLayout(
     }
 
     // 消费NestScroll
-    val nestedScrollConnection = remember {
+    val nestedScrollConnection = remember(state) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 val delta = available.y
                 // 手指向上推：Header 优先折叠
-                return if (delta < 0f && headerOffsetPx > -maxScrollOffsetPx) {
-                    val consumedY = updateOffset(delta)
+                return if (delta < 0f && state.headerOffsetPx > -state.maxScrollOffsetPx) {
+                    val consumedY = state.updateOffset(delta)
+                    currentOnProgressChange?.invoke(state.headerOffsetPx, state.progress)
                     Offset(0f, consumedY)
                 } else {
                     Offset.Zero
@@ -265,9 +268,10 @@ fun CollapsingHeaderLayout(
                 source: NestedScrollSource
             ): Offset {
                 val delta = available.y
-                // 手指下拉：Header 在子节点消费完毕后，再下拉出现
-                return if (delta > 0f && headerOffsetPx < 0f) {
-                    val consumedY = updateOffset(delta)
+                // 手指下拉：Content 滚到顶后再展开 Header
+                return if (delta > 0f && state.headerOffsetPx < 0f) {
+                    val consumedY = state.updateOffset(delta)
+                    currentOnProgressChange?.invoke(state.headerOffsetPx, state.progress)
                     Offset(0f, consumedY)
                 } else {
                     Offset.Zero // 完全展开后彻底放行，由外层下拉刷新等组件消费
@@ -287,17 +291,15 @@ fun CollapsingHeaderLayout(
 
         // 强契约校验：必须在有限高度容器内运行
         check(constraints.hasBoundedHeight) {
-            "CollapsingHeaderLayout was measured with an infinite maximum height constraint. " +
-                    "This usually happens when it is placed inside a scrollable container (e.g., Modifier.verticalScroll()). " +
-                    "CollapsingHeaderLayout requires a bounded height to calculate collapsing ranges."
+            "CollapsingHeaderLayout requires a bounded height to calculate collapsing ranges."
         }
 
         // 1. 测量 Header 子节点并动态提取 minHeaderHeight
         val headerPlaceables = headerMeasurables.map { it.measure(constraints.copy(minHeight = 0)) }
         val headerHeight = headerPlaceables.maxOfOrNull { it.height } ?: 0
 
-        // 动态推导 minHeaderHeight：取所有标注了 .pin() 的元素的最大高度
-        val calculatedMinHeaderHeight = headerMeasurables
+        // 计算常驻吸顶高度与最大折叠距离（直接更新 State 内部属性，无需触发整体重组）
+        val pinnedHeight = headerMeasurables
             .zip(headerPlaceables)
             .filter { (measurable, _) ->
                 (measurable.parentData as? CollapsingChildData)?.isPinned == true
@@ -305,19 +307,11 @@ fun CollapsingHeaderLayout(
             .maxOfOrNull { (_, placeable) -> placeable.height }
             ?.toFloat() ?: 0f
 
-        // 确定吸顶高度(通过 != 判断只有一次重组)
-        if (minHeaderHeightPx != calculatedMinHeaderHeight) {
-            minHeaderHeightPx = calculatedMinHeaderHeight
-        }
-
-        // 动态推导折叠行程范围
-        val scrollRange = (headerHeight - calculatedMinHeaderHeight).coerceAtLeast(0f)
-        if (maxScrollOffsetPx != scrollRange) {
-            maxScrollOffsetPx = scrollRange
-        }
+        state.minHeaderHeightPx = pinnedHeight
+        state.maxScrollOffsetPx = (headerHeight - pinnedHeight).coerceAtLeast(0f)
 
         // 2. 测量 Content：高度固定为 (父容器高度 - 吸顶常数高度), 必须这样设置，否则当Content 是LazyColumn时，底部的条目可能展示不到屏幕上
-        val contentHeight = (constraints.maxHeight - calculatedMinHeaderHeight.roundToInt()).coerceAtLeast(0)
+        val contentHeight = (constraints.maxHeight - pinnedHeight.roundToInt()).coerceAtLeast(0)
         val contentConstraints = constraints.copy(
             minHeight = contentHeight,
             maxHeight = contentHeight
@@ -326,24 +320,26 @@ fun CollapsingHeaderLayout(
 
         // 3. 摆放阶段
         layout(constraints.maxWidth, constraints.maxHeight) {
-            val currentHeaderOffset = headerOffsetPx.roundToInt()
-
             // 放置 Content
-            val contentTop = headerHeight + currentHeaderOffset
-            contentPlaceables.forEach { it.placeRelative(0, contentTop) }
+            contentPlaceables.forEach { placeable ->
+                placeable.placeRelativeWithLayer(x = 0, y = headerHeight) {
+                    // 读取 state.headerOffsetPx 仅在绘制阶段生效，滑动时不触发重新 Measure / Layout
+                    translationY = state.headerOffsetPx
+                }
+            }
 
             // 放置 Header 元素
             headerMeasurables.zip(headerPlaceables).forEach { (measurable, placeable) ->
                 val childData = measurable.parentData as? CollapsingChildData
+                val isPinned = childData?.isPinned == true
 
-                val finalTop = when {
-                    // 吸顶元素：始终固定在顶部 y = 0
-                    childData?.isPinned == true -> 0
-                    // 普通元素：跟随整体上移
-                    else -> currentHeaderOffset
+                placeable.placeRelativeWithLayer(x = 0, y = 0) {
+                    // 读取 state.headerOffsetPx 仅在绘制阶段生效，滑动时不触发重新 Measure / Layout
+                    translationY = when {
+                        isPinned -> 0f // 吸顶元素：始终固定在顶部
+                        else -> state.headerOffsetPx // 普通元素: 1:1 折叠，跟随整体上移
+                    }
                 }
-
-                placeable.placeRelative(0, finalTop)
             }
         }
     }

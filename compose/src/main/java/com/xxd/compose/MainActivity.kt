@@ -34,6 +34,8 @@ import com.xxd.compose.data.FakeData
 import com.xxd.compose.ui.draw.DrawAPIDemoScreen
 import com.xxd.compose.ui.draw.FoldedCardDemoScreen
 import com.xxd.compose.ui.draw.MyCustomViewPreview
+import com.xxd.compose.ui.effect.CountDownTextDemo
+import com.xxd.compose.ui.effect.SideEffectAPIScreen
 import com.xxd.compose.ui.layout.LayoutAPIDemoScreen
 import com.xxd.compose.ui.layout.MyStaggeredGridLayoutTest
 import com.xxd.compose.ui.lazy.ExpandableLazyColumn
@@ -75,7 +77,7 @@ class MainActivity : ComponentActivity() {
 
 val list = listOf("RememberSeek","SnapShotSeek","RecomposeSeek","ExpandableLazyColumn","LayoutAPI","MyStaggeredGridLayout","DrawAPI","MyCustomView",
     "FoldedCard3D","GestureEntrance","TestMyDraggableBadge","MySimpleNestScroll","ParallaxCoordinatorLayoutSample","NestScrollDemoScreen",
-    "PullToRefreshNestScrollDemoScreen","PullToRefreshModifierDemo")
+    "PullToRefreshNestScrollDemoScreen","PullToRefreshModifierDemo","SideEffectAPIScreen","CountDownTextDemo")
 
 @Composable
 fun Greeting() {
@@ -139,6 +141,12 @@ fun Greeting() {
         }
         composable("PullToRefreshModifierDemo") {
             PullToRefreshModifierDemo()
+        }
+        composable("SideEffectAPIScreen") {
+            SideEffectAPIScreen()
+        }
+        composable("CountDownTextDemo") {
+            CountDownTextDemo()
         }
     }
 }
