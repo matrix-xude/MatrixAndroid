@@ -1,7 +1,7 @@
 package com.xxd.view.material
 
 import androidx.fragment.app.Fragment
-import com.alibaba.android.arouter.facade.annotation.Route
+import com.therouter.router.Route
 import com.xxd.common.fast.SimpleSwitchFragmentActivity
 import com.xxd.view.material.flexboxlayout.FlexboxLayoutFragment
 import com.xxd.view.material.tablayout.TabLayoutFragment

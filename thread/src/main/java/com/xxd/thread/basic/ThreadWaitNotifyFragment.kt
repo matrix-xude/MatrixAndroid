@@ -7,8 +7,6 @@ import android.view.ViewGroup
 import com.xxd.common.base.fragment.BaseFragment
 import com.xxd.common.util.log.LogUtil
 import com.xxd.thread.databinding.ThreadFragmentWaitNotifyBinding
-import okhttp3.internal.notifyAll
-import okhttp3.internal.wait
 
 /**
  *    author : xxd
@@ -69,8 +67,8 @@ class ThreadWaitNotifyFragment : BaseFragment() {
                 // 生产者、消费者用同一把锁，类锁
                 synchronized(holdList) {
                     while (holdList.size >= MAX_HOLD_NUM) {
-                        holdList.notifyAll()
-                        holdList.wait()
+                        (holdList as Object).notifyAll()
+                        (holdList as Object).wait()
                     }
                     i++
                     val product = "产品编号$i"
@@ -91,10 +89,10 @@ class ThreadWaitNotifyFragment : BaseFragment() {
             while (!threadInterruptFlag) {
                 synchronized(holdList) {
                     while (holdList.size <= 0) {
-                        holdList.notifyAll()
-                        holdList.wait()
+                        (holdList as Object).notifyAll()
+                        (holdList as Object).wait()
                     }
-                    val product = holdList.removeFirst()
+                    val product = holdList.removeAt(0)
                     LogUtil.d("消费了：$product")
                 }
                 sleep(1000)

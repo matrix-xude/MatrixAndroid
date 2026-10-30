@@ -5,7 +5,7 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import androidx.multidex.MultiDex
-import com.alibaba.android.arouter.launcher.ARouter
+import com.therouter.TheRouter
 import com.orhanobut.logger.AndroidLogAdapter
 import com.orhanobut.logger.Logger
 import com.orhanobut.logger.PrettyFormatStrategy
@@ -61,14 +61,11 @@ class BaseApplication : Application() {
     }
 
     /**
-     * 初始化阿里路由
+     * 初始化阿里路由 (已替换为 TheRouter)
      */
     private fun initARouter() {
-        // debug模式下打开每次重新编译，否则可能有缓存导致加载不了新的annotation
-        if (BuildConfig.DEBUG) {
-            ARouter.openLog()
-            ARouter.openDebug()
-        }
-        ARouter.init(application)
+        // debug模式下打开日志与调试，否则可能有缓存导致加载不了新的annotation
+        TheRouter.isDebug = BuildConfig.DEBUG
+        TheRouter.init(application)
     }
 }

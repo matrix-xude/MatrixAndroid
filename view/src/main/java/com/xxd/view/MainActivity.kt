@@ -2,8 +2,8 @@ package com.xxd.view
 
 import android.content.Intent
 import androidx.core.app.ActivityOptionsCompat
-import com.alibaba.android.arouter.facade.annotation.Route
 import com.chad.library.adapter.base.viewholder.BaseViewHolder
+import com.therouter.router.Route
 import com.xxd.common.fast.SimpleListActivity
 import com.xxd.common.util.intent.IntentUtil
 import com.xxd.view.animator.AnimatorActivity
@@ -13,7 +13,6 @@ import com.xxd.view.material.MaterialDesignActivity
 import com.xxd.view.myself.MyselfViewPagerActivity
 import com.xxd.view.recycler.RecyclerPagerActivity
 import com.xxd.view.systemWidget.SystemWidgetActivity
-import com.xxd.view.test.TestEditActivity
 import com.xxd.view.third.ThirdPagerActivity
 
 @Route(path = "/view/activity/main")

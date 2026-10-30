@@ -55,7 +55,7 @@ dependencies {
     api(libs.androidx.multidex)
     api(libs.logger)
     api(libs.rxpermissions)
-    // api(libs.arouter.api) // matrix.android.arouter 插件已引入 api 和 kapt 编译器
+    // api(libs.therouter.router) // matrix.android.arouter 插件已统一引入 therouter-router 与 therouter-apt (ksp)
     api(libs.immersionbar)
     api(libs.immersionbar.components)
     api(libs.immersionbar.ktx)
@@ -94,3 +94,13 @@ dependencies {
     api(libs.refresh.layout.kernel)
     api(libs.refresh.header.classics)
 }
+
+
+
+
+
+
+
+
+
+

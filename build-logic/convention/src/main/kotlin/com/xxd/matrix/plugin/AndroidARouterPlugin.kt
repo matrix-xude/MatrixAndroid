@@ -6,10 +6,9 @@ import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
-import com.google.devtools.ksp.gradle.KspExtension
 
 /**
- * ARouter 配置插件
+ * 路由配置插件 (TheRouter)
  */
 class AndroidARouterPlugin : Plugin<Project> {
 
@@ -18,21 +17,17 @@ class AndroidARouterPlugin : Plugin<Project> {
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
             // 1. 尝试应用 KSP（若外部已声明则跳过，若未声明则补上）
-            val kspId = libs.findPlugin("ksp").get().get().pluginId
-            pluginManager.apply(kspId)
+            val kspPlugin = libs.findPlugin("ksp").get().get()
+            pluginManager.apply(kspPlugin.pluginId)
 
-            // 2. 配置 KSP 路由参数,监听插件就绪：直接复用取出来的 kspId 变量
-            pluginManager.withPlugin(kspId) {
-                extensions.configure(KspExtension::class.java) {
-                    arg("AROUTER_MODULE_NAME", project.name)
-                }
-            }
+            // 2. 必须在withPlugin中执行， 它是延迟执行的，但它非常安全，如果外部没有加载该插件，它只是不执行，而不会报错。
+            val appPluginId = libs.findPlugin("android-application").get().get().pluginId
+            val libPluginId = libs.findPlugin("android-library").get().get().pluginId
 
-            // 3. 必须在withPlugin中执行， 它是延迟执行的，但它非常安全，如果外部没有加载该插件，它只是不执行，而不会报错。
-            pluginManager.withPlugin(libs.findPlugin("android-application").get().get().pluginId) {
+            pluginManager.withPlugin(appPluginId) {
                 configureDependencies(libs)
             }
-            pluginManager.withPlugin(libs.findPlugin("android-library").get().get().pluginId) {
+            pluginManager.withPlugin(libPluginId) {
                 configureDependencies(libs)
             }
         }
@@ -40,8 +35,8 @@ class AndroidARouterPlugin : Plugin<Project> {
 
     private fun Project.configureDependencies(libs: VersionCatalog) {
         dependencies {
-            add("implementation", libs.findLibrary("arouter-api").get())
-//            add("ksp", libs.findLibrary("arouter-ksp-compiler").get())
+            add("implementation", libs.findLibrary("therouter-router").get())
+            add("ksp", libs.findLibrary("therouter-apt").get())
         }
     }
 }

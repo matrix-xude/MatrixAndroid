@@ -19,7 +19,7 @@ dependencies {
     // 通用依赖已在对应的 convention plugin 中统一引入：
     // 1. matrix.android.common: :common, junit, espresso 等
     // 2. matrix.android.compose: compose-bom, material3, bundles.compose, constraintlayout-compose 等
-    // 3. matrix.android.arouter: arouter-api, arouter-compiler
+    // 3. matrix.android.arouter: therouter-router, therouter-apt (ksp)
     // 4. matrix.android.module: 组件化配置
 
     // 在 :common 中，底层 api 了绝大部分依赖

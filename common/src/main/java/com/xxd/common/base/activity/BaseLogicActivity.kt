@@ -1,6 +1,6 @@
 package com.xxd.common.base.activity
 
-import com.alibaba.android.arouter.launcher.ARouter
+import com.therouter.TheRouter
 
 /**
  *    author : xxd
@@ -16,6 +16,6 @@ abstract class BaseLogicActivity : BaseActivity(), IBaseLogic {
     }
 
     override fun registerARouter() {
-        ARouter.getInstance().inject(this)
+        TheRouter.inject(this)
     }
 }

@@ -1,7 +1,7 @@
 package com.xxd.thread
 
-import com.alibaba.android.arouter.facade.annotation.Route
 import com.chad.library.adapter.base.viewholder.BaseViewHolder
+import com.therouter.router.Route
 import com.xxd.common.fast.SimpleListActivity
 import com.xxd.common.util.intent.IntentUtil
 import com.xxd.thread.basic.ThreadBasicActivity

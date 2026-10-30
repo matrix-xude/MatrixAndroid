@@ -1,12 +1,8 @@
 package com.xxd.matrixandroid
 
-import android.net.Uri
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import com.alibaba.android.arouter.facade.annotation.Autowired
-import com.alibaba.android.arouter.launcher.ARouter
-import com.xxd.common.extend.onClick
-import com.xxd.common.provider.IViewProvide
+import androidx.appcompat.app.AppCompatActivity
+import com.therouter.TheRouter
 import com.xxd.matrixandroid.databinding.AppActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -30,7 +26,7 @@ class MainActivity : AppCompatActivity() {
 
         viewBinding.tvName.setOnClickListener {
 //            startActivity(Intent(this,MainActivity::class.java))
-            ARouter.getInstance()
+            TheRouter
                 .build("/view/activity/main")
                 .withInt("position",1)
                 .withString("key","just do it")
@@ -42,14 +38,14 @@ class MainActivity : AppCompatActivity() {
 //                .path("")
 //                .appendQueryParameter("","")
 //                .build()
-//            ARouter.getInstance()
+//            TheRouter
 //                .build(Uri.parse("http://main/thread/activity/main?position=1&key=aaa"))
 //                .navigation()
 //            viewProvider.show("高级")
         }
 
 //        viewBinding.tv1.onClick {
-//            ARouter.getInstance().inject(this)
+//            TheRouter.inject(this)
 //        }
 
     }

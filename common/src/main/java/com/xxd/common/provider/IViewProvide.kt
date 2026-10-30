@@ -1,13 +1,11 @@
 package com.xxd.common.provider
 
-import com.alibaba.android.arouter.facade.template.IProvider
-
 /**
  *    author : xxd
  *    date   : 2022/6/28
- *    desc   : 测试ARouter的Provider
+ *    desc   : 测试ARouter的Provider (已替换为 TheRouter)
  */
-interface IViewProvide : IProvider {
+interface IViewProvide {
 
     fun show(string: String)
 }

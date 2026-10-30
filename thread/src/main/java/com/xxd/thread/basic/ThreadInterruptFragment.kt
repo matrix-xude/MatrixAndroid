@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import com.xxd.common.base.fragment.BaseFragment
 import com.xxd.common.util.log.LogUtil
 import com.xxd.thread.databinding.ThreadFragmentInterruptBinding
-import okhttp3.internal.wait
 
 /**
  *    author : xxd
@@ -53,7 +52,7 @@ class ThreadInterruptFragment : BaseFragment() {
         override fun run() {
             synchronized(this) {  // wait必须在能拿到锁
                 LogUtil.d("${currentThread().name}:wait线程被阻断前")
-                wait() //  // 此处interrupt 会抛出InterruptedException
+                (this as Object).wait() //  // 此处interrupt 会抛出InterruptedException
                 LogUtil.d("${currentThread().name}:wait线程被阻断后")
             }
         }
