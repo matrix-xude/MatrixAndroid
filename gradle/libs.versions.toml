@@ -13,6 +13,7 @@ jvmTarget = "17"
 # AGP & Kotlin
 androidGradlePlugin = "8.9.1"
 kotlin = "2.2.0"
+ksp = "2.2.0-2.0.2" # KSP 版本必须与当前的 Kotlin 版本严格对齐
 coroutines = "1.10.2"
 kotlinSerialization = "1.7.3"
 
@@ -49,6 +50,7 @@ rxandroid = "3.0.2"
 
 # Tools
 arouter = "1.5.2"
+arouterKsp = "2.2.0-1.0.7" # 社区成熟的 arouter-ksp 编译器版本
 glide = "5.0.5"
 room = "2.8.4"
 immersionbar = "3.2.2"
@@ -75,11 +77,10 @@ litertlmAndroid = "0.10.0"
 [libraries]
 # Build Logic Helpers (For build-logic)
 android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "androidGradlePlugin" }
-# 用来查看 Android Gradle Plugin 的源码
 android-gradle-api = { group = "com.android.tools.build", name = "gradle-api", version.ref = "androidGradlePlugin" }
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
-# 这是给插件代码用的 API 依赖（注意 group 和 name 与插件 ID 不同）
-kotlin-compose-compiler-gradle-plugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
+kotlin-compose-compiler-gradle-plugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" } # 这是给插件代码用的 API 依赖（注意 group 和 name 与插件 ID 不同）
+ksp-gradle-plugin = { group = "com.google.devtools.ksp", name = "symbol-processing-gradle-plugin", version.ref = "ksp" }
 
 # Kotlin
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
@@ -150,7 +151,7 @@ rxandroid = { group = "io.reactivex.rxjava3", name = "rxandroid", version.ref = 
 
 # Tools
 arouter-api = { group = "com.alibaba", name = "arouter-api", version.ref = "arouter" }
-arouter-compiler = { group = "com.alibaba", name = "arouter-compiler", version.ref = "arouter" }
+arouter-ksp-compiler = { group = "com.github.JailedBird", name = "ArouterKspCompiler", version.ref = "arouterKsp" }
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 glide-compiler = { group = "com.github.bumptech.glide", name = "compiler", version.ref = "glide" }
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
@@ -224,3 +225,5 @@ java-library = { id = "java-library" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 # 在编译时期拦截标注了 @Serializable 的类，自动注入静态结构（Navigation中用到了）
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+# 声明 KSP 插件
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

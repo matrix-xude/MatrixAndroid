@@ -14,7 +14,7 @@ android {
 
 dependencies {
     // 模块特有依赖
-    kapt(libs.room.compiler)
+    ksp(libs.room.compiler)
     implementation(libs.easypopup)
 
     androidTestImplementation(libs.androidx.navigation.testing)

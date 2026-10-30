@@ -53,7 +53,7 @@ class AndroidCommonPlugin : Plugin<Project> {
         extensions.configure(CommonExtension::class.java) {
             compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
 
-            // 【自动化 Namespace】基于目录结构生成唯一包名，如 :feature:login -> com.xxd.login
+            // 【自动化 Namespace】基于目录结构生成唯一包名，如 feature :login -> com.xxd.login
             val modulePath = project.path.replace(":", ".").removePrefix(".")
             val basePackage = "com.xxd"
             val generatedNamespace =

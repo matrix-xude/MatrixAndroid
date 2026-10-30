@@ -1,5 +1,9 @@
 plugins {
-    // kotlin-dsl 插件内部已经默认自动应用并配置了 java-gradle-plugin
+    /* kotlin-dsl
+        1.自动引入 java-gradle-plugin：为你开启 gradlePlugin { plugins { ... } } 语法
+        2.自动引入 Kotlin 编译环境与运行时：使你无需显式声明 org.jetbrains.kotlin.jvm 即可编写 .kt 源码
+        3.注入 Gradle API 依赖：相当于隐式为你添加了 compileOnly(gradleApi()) 和 compileOnly(localGroovy())，让你能直接调用 Plugin<Project>、Action 等接口
+    */
     `kotlin-dsl`
     idea // 引入 IDEA 插件
 }
@@ -38,8 +42,7 @@ gradlePlugin {
     }
 }
 
-// 关键：将 toml 中定义的插件作为 build-logic 的依赖引入
-// 这样在你的 Kotlin 插件代码里 apply 时，classpath 才有对应的版本
+// 关键：将 toml 中定义的插件对应的 Build Logic Helpers 作为依赖引入, 才能找到对应类去配置参数
 dependencies {
     /**
      * implementation 会将 AGP 和 Kotlin 编译器的完整运行时字节码打包到你的 convention plugin 构件中。
@@ -50,4 +53,5 @@ dependencies {
     compileOnly(libs.android.gradle.plugin)
     compileOnly(libs.kotlin.gradle.plugin)
     compileOnly(libs.kotlin.compose.compiler.gradle.plugin)
+    compileOnly(libs.ksp.gradle.plugin)
 }
