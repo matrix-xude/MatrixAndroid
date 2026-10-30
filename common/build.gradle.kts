@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
     id("matrix.android.common")
     id("matrix.android.arouter")
     id("kotlin-parcelize")
@@ -76,9 +77,7 @@ dependencies {
     api(libs.androidx.navigation.fragment)
     api(libs.androidx.navigation.ui)
     api(libs.androidx.navigation.compose)
-    api(libs.androidx.navigation.fragment.ktx)
-    api(libs.androidx.navigation.ui.ktx)
-    api(libs.androidx.navigation.dynamic.features.fragment)
+    api(libs.kotlinx.serialization.json)
 
     // 系统控件
     api(libs.androidx.constraintlayout)

@@ -44,6 +44,7 @@ class NavigationActivity : BaseTitleActivity() {
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_container) as NavHostFragment
         navController = navHostFragment.navController
 
+        // 这里等于是放弃xml的定义，重新定义了Graph
         navController.graph = navController.createGraph("first", "route1") {
 
             fragment<NavigationFragment1>("first") {

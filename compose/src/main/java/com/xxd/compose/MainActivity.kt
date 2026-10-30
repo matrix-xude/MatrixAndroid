@@ -1,5 +1,6 @@
 package com.xxd.compose
 
+import android.app.ComponentCaller
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.xxd.compose.activitys.FirstActivity
 import com.xxd.compose.activitys.SecondActivity
 import com.xxd.compose.activitys.ThirdActivity
@@ -75,9 +78,26 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-val list = listOf("RememberSeek","SnapShotSeek","RecomposeSeek","ExpandableLazyColumn","LayoutAPI","MyStaggeredGridLayout","DrawAPI","MyCustomView",
-    "FoldedCard3D","GestureEntrance","TestMyDraggableBadge","MySimpleNestScroll","ParallaxCoordinatorLayoutSample","NestScrollDemoScreen",
-    "PullToRefreshNestScrollDemoScreen","PullToRefreshModifierDemo","SideEffectAPIScreen","CountDownTextDemo")
+val list = listOf(
+    "RememberSeek",
+    "SnapShotSeek",
+    "RecomposeSeek",
+    "ExpandableLazyColumn",
+    "LayoutAPI",
+    "MyStaggeredGridLayout",
+    "DrawAPI",
+    "MyCustomView",
+    "FoldedCard3D",
+    "GestureEntrance",
+    "TestMyDraggableBadge",
+    "MySimpleNestScroll",
+    "ParallaxCoordinatorLayoutSample",
+    "NestScrollDemoScreen",
+    "PullToRefreshNestScrollDemoScreen",
+    "PullToRefreshModifierDemo",
+    "SideEffectAPIScreen",
+    "CountDownTextDemo"
+)
 
 @Composable
 fun Greeting() {

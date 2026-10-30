@@ -14,6 +14,7 @@ jvmTarget = "17"
 androidGradlePlugin = "8.9.1"
 kotlin = "2.2.0"
 coroutines = "1.10.2"
+kotlinSerialization = "1.7.3"
 
 # AndroidX
 appcompat = "1.7.1"
@@ -70,7 +71,6 @@ junit = "4.13.2"
 junitAndroid = "1.3.0"
 espresso = "3.7.0"
 litertlmAndroid = "0.10.0"
-material3 = "1.4.0"
 
 [libraries]
 # Build Logic Helpers (For build-logic)
@@ -103,12 +103,13 @@ androidx-lifecycle-livedata-core-ktx = { group = "androidx.lifecycle", name = "l
 androidx-lifecycle-reactivestreams-ktx = { group = "androidx.lifecycle", name = "lifecycle-reactivestreams-ktx", version.ref = "lifecycle" }
 
 # AndroidX - Navigation
+# View体系下，自 Navigation 2.8.0 起，Google 已将各 -ktx 模块的 API 直接并入其非 -ktx 基础库中，可以直接使用基础依赖而精简掉 -ktx 项。
 androidx-navigation-fragment = { group = "androidx.navigation", name = "navigation-fragment", version.ref = "navigation" }
-androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation" }
 androidx-navigation-ui = { group = "androidx.navigation", name = "navigation-ui", version.ref = "navigation" }
-androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
+# compose体系下使用
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
-androidx-navigation-dynamic-features-fragment = { group = "androidx.navigation", name = "navigation-dynamic-features-fragment", version.ref = "navigation" }
+# 通用 / 跨体系 (附加依赖), 通用测试组件
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinSerialization" }
 androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "navigation" }
 
 # AndroidX - UI
@@ -195,10 +196,6 @@ lifecycle = [
     "androidx-lifecycle-viewmodel-ktx",
     "androidx-lifecycle-livedata-ktx"
 ]
-navigation = [
-    "androidx-navigation-fragment-ktx",
-    "androidx-navigation-ui-ktx"
-]
 networking = [
     "okhttp",
     "retrofit",
@@ -225,3 +222,5 @@ kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 java-library = { id = "java-library" }
 # 在 Kotlin 2.0 之前，Compose 编译器是 Android Gradle Plugin (AGP) 自动处理的；而在 Kotlin 2.0+，它变成了一个独立的 Kotlin 插件。
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+# 在编译时期拦截标注了 @Serializable 的类，自动注入静态结构（Navigation中用到了）
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
