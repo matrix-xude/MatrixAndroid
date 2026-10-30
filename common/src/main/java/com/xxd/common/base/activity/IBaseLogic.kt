@@ -8,7 +8,7 @@ package com.xxd.common.base.activity
 interface IBaseLogic {
 
     /**
-     * 接收阿里ARouter的参数
+     * 接收路由参数 (TheRouter)
      */
-    fun registerARouter()
+    fun registerRouter()
 }

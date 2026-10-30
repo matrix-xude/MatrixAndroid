@@ -1,7 +1,7 @@
 plugins {
     id("matrix.android.common")
     id("matrix.android.module")
-    id("matrix.android.arouter")
+    id("matrix.android.router")
     id("matrix.android.compose")
 }
 
@@ -30,6 +30,6 @@ android {
 dependencies {
     // 绝大部分依赖已在对应的 convention plugin 中统一引入：
     // 1. AndroidCommonPlugin: :common, junit, espresso 等
-    // 2. AndroidARouterPlugin: therouter-router, therouter-apt (ksp)
+    // 2. AndroidRouterPlugin: therouter-router, therouter-apt (ksp)
     // 3. AndroidComposePlugin: compose-bom, activity-compose, constraintlayout-compose 等
 }

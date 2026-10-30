@@ -15,7 +15,7 @@ abstract class BaseLogicActivity : BaseActivity(), IBaseLogic {
         lifecycle.addObserver(BaseLogicObserver(this))
     }
 
-    override fun registerARouter() {
+    override fun registerRouter() {
         TheRouter.inject(this)
     }
 }

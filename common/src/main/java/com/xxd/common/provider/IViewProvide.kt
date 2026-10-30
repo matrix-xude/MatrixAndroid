@@ -3,7 +3,7 @@ package com.xxd.common.provider
 /**
  *    author : xxd
  *    date   : 2022/6/28
- *    desc   : 测试ARouter的Provider (已替换为 TheRouter)
+ *    desc   : 测试 TheRouter 的 Provider
  */
 interface IViewProvide {
 

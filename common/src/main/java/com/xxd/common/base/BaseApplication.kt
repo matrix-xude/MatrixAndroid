@@ -37,7 +37,7 @@ class BaseApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        initARouter()
+        initRouter()
         initLogger()
     }
 
@@ -61,9 +61,9 @@ class BaseApplication : Application() {
     }
 
     /**
-     * 初始化阿里路由 (已替换为 TheRouter)
+     * 初始化路由 (TheRouter)
      */
-    private fun initARouter() {
+    private fun initRouter() {
         // debug模式下打开日志与调试，否则可能有缓存导致加载不了新的annotation
         TheRouter.isDebug = BuildConfig.DEBUG
         TheRouter.init(application)

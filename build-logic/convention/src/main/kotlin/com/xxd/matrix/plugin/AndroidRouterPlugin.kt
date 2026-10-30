@@ -10,7 +10,7 @@ import org.gradle.kotlin.dsl.getByType
 /**
  * 路由配置插件 (TheRouter)
  */
-class AndroidARouterPlugin : Plugin<Project> {
+class AndroidRouterPlugin : Plugin<Project> {
 
     override fun apply(target: Project) {
         with(target) {

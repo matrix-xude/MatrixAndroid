@@ -1,7 +1,7 @@
 plugins {
     id("matrix.android.module")
     id("matrix.android.common")
-    id("matrix.android.arouter")
+    id("matrix.android.router")
     id("com.xxd.gradle.plugin") version "1.0.0"
 }
 

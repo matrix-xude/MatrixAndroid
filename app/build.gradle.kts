@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     id("matrix.android.common")
-    id("matrix.android.arouter")
+    id("matrix.android.router")
 }
 
 android {
@@ -26,7 +26,7 @@ android {
 }
 
 dependencies {
-    // 绝大部分通用依赖（common, junit, espresso, arouter 等）
+    // 绝大部分通用依赖（common, junit, espresso, router 等）
     // 已由 matrix.android.* 插件统一引入，此处只需声明模块特有依赖
 
     val isModularize = (findProperty("isModularize") as? String)?.toBoolean() ?: false

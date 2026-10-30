@@ -31,9 +31,9 @@ gradlePlugin {
             id = "matrix.android.module"
             implementationClass = "com.xxd.matrix.plugin.AndroidModulePlugin"
         }
-        create("androidARouter") {
-            id = "matrix.android.arouter"
-            implementationClass = "com.xxd.matrix.plugin.AndroidARouterPlugin"
+        create("androidRouter") {
+            id = "matrix.android.router"
+            implementationClass = "com.xxd.matrix.plugin.AndroidRouterPlugin"
         }
         create("javaLibrary") {
             id = "matrix.java.library"

@@ -13,7 +13,7 @@ class BaseLogicObserver(private val impl: IBaseLogic) : LifecycleObserver,IBaseL
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun onCreate() {
-        registerARouter()
+        registerRouter()
     }
 
 }

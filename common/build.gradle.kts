@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
     id("matrix.android.common")
-    id("matrix.android.arouter")
+    id("matrix.android.router")
     id("kotlin-parcelize")
 }
 
@@ -55,7 +55,7 @@ dependencies {
     api(libs.androidx.multidex)
     api(libs.logger)
     api(libs.rxpermissions)
-    // api(libs.therouter.router) // matrix.android.arouter 插件已统一引入 therouter-router 与 therouter-apt (ksp)
+    // api(libs.therouter.router) // matrix.android.router 插件已统一引入 therouter-router 与 therouter-apt (ksp)
     api(libs.immersionbar)
     api(libs.immersionbar.components)
     api(libs.immersionbar.ktx)
