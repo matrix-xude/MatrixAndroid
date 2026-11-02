@@ -16,9 +16,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         viewBinding = AppActivityMainBinding.inflate(layoutInflater)
         setContentView(viewBinding.root)
-
-
-
         initListener()
     }
 

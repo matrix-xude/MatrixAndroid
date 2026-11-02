@@ -1,9 +1,11 @@
 plugins {
-
     id("matrix.android.common")
     id("matrix.android.module")
     id("matrix.android.compose")
     id("matrix.android.router")
+    // 下面2个已经在 "matrix.android.compose" 中引入
+//    alias(libs.plugins.ksp)
+//    alias(libs.plugins.kotlin.serialization)
 }
 
 android {

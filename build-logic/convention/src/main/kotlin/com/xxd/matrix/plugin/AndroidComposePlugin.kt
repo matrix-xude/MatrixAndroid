@@ -21,6 +21,7 @@ class AndroidComposePlugin : Plugin<Project> {
 
             // kotlin 2.0后，compose由kotlin自带
             pluginManager.apply(libs.findPlugin("kotlin-compose").get().get().pluginId)
+            pluginManager.apply(libs.findPlugin("kotlin-serialization").get().get().pluginId)
 
             // 必须在withPlugin中执行， 它是延迟执行的，但它非常安全，如果外部没有加载该插件，它只是不执行，而不会报错。
             pluginManager.withPlugin(libs.findPlugin("android-application").get().get().pluginId) {
