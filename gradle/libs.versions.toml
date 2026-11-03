@@ -68,18 +68,20 @@ banner = "2.2.3"
 magicIndicator = "1.7.0"
 refreshLayout = "2.1.1"
 
+#AI
+litertlmAndroid = "0.10.0"
+
 # Test
 junit = "4.13.2"
 junitAndroid = "1.3.0"
 espresso = "3.7.0"
-litertlmAndroid = "0.10.0"
 
 [libraries]
-# Build Logic Helpers (For build-logic)
+# Build Logic Helpers (For build-logic)，这是给插件代码用的 API 依赖（注意 group 和 name 与插件 ID 不同），不是 plugin 本身
 android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "androidGradlePlugin" }
 android-gradle-api = { group = "com.android.tools.build", name = "gradle-api", version.ref = "androidGradlePlugin" }
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
-kotlin-compose-compiler-gradle-plugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" } # 这是给插件代码用的 API 依赖（注意 group 和 name 与插件 ID 不同）
+kotlin-compose-compiler-gradle-plugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
 ksp-gradle-plugin = { group = "com.google.devtools.ksp", name = "symbol-processing-gradle-plugin", version.ref = "ksp" }
 
 # Kotlin
@@ -130,9 +132,7 @@ androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-te
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-constraintlayout-compose = { group = "androidx.constraintlayout", name = "constraintlayout-compose", version.ref = "constraintlayoutCompose" }
-# 包含 ArrowBack 等自动镜像图标的库
-androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
-
+androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" } # 包含 ArrowBack 等自动镜像图标的库
 
 # Google & Material
 dagger = { group = "com.google.dagger", name = "dagger", version.ref = "dagger" }
@@ -183,6 +183,8 @@ refresh-header-classics = { group = "io.github.scwang90", name = "refresh-header
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitAndroid" }
 androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
+
+# AI
 litertlm-android = { group = "com.google.ai.edge.litertlm", name = "litertlm-android", version.ref = "litertlmAndroid" }
 
 
