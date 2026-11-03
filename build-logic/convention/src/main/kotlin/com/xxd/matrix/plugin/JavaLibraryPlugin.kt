@@ -1,13 +1,11 @@
 package com.xxd.matrix.plugin
 
-import org.gradle.api.JavaVersion
+import com.xxd.matrix.plugin.tool.getPlugin
+import com.xxd.matrix.plugin.tool.getVersionString
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
-import org.gradle.api.plugins.JavaPluginExtension
-import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
 /**
@@ -27,35 +25,26 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
  *         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
  *     }
  * }
+ *
+ *
+ * 在现代 Gradle/Kotlin 体系中，手动分别配置 JavaPluginExtension.sourceCompatibility 和 KotlinJvmProjectExtension.compilerOptions.jvmTarget 已经属于过时的做法。
+ * 官方推荐统一使用 JVM Toolchain：
+ * 只要设置一次 Toolchain 版本，Kotlin 编译器、Java 编译器、Javadoc 以及执行测试的 JVM 会自动全部同步对齐到该版本。
+ * 即使开发者的本地环境装的是 Java 21，设置了 Toolchain 17 后 Gradle 也会自动使用/下载 Java 17 编译，彻底避免“本地 Java 版本不一致导致编译不过”的问题。
  */
 class JavaLibraryPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
-            pluginManager.apply(libs.findPlugin("java-library").get().get().pluginId)
-            pluginManager.apply(libs.findPlugin("kotlin-jvm").get().get().pluginId)
+            // 应用基础插件
+            pluginManager.apply(libs.getPlugin("java-library").pluginId)
+            pluginManager.apply(libs.getPlugin("kotlin-jvm").pluginId)
 
-            val javaVersionStr = libs.findVersion("javaVersion").get().requiredVersion
-            extensions.configure(JavaPluginExtension::class.java) {
-                sourceCompatibility = JavaVersion.toVersion(javaVersionStr)
-                targetCompatibility = JavaVersion.toVersion(javaVersionStr)
-            }
-
-            /**
-             * 这段代码的作用是 全局配置 Kotlin 编译器的 JVM 目标版本。简单来说，它告诉 Kotlin 编译器：“请把我的 Kotlin 代码编译成兼容 Java 17 虚拟机的字节码。”
-             * 在 Gradle 的较新版本中（尤其是 Kotlin 1.9.x 及以后），compilerOptions 是配置编译器参数的推荐方式， it 取代了旧的 kotlinOptions。
-             */
-            val jvmTargetStr = libs.findVersion("jvmTarget").get().requiredVersion
+            // 统一配置 Java & Kotlin 编译版本与运行工具链
+            val javaVersionStr = libs.getVersionString("javaVersion")
             extensions.configure(KotlinJvmProjectExtension::class.java) {
-                compilerOptions {
-                    jvmTarget.set(JvmTarget.fromTarget(jvmTargetStr))
-                }
-            }
-
-            dependencies {
-                // kotlin-stdlib 已被 kotlin-jvm 插件自动引入，无需在此添加 dependencies 块
-//                add("implementation", libs.findLibrary("kotlin-stdlib").get())
+                jvmToolchain(javaVersionStr.toInt())
             }
         }
     }
