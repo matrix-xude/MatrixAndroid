@@ -1,6 +1,7 @@
 package com.xxd.matrix.plugin
 
 import com.android.build.api.dsl.CommonExtension
+import com.xxd.matrix.plugin.tool.getPlugin
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
@@ -20,14 +21,14 @@ class AndroidComposePlugin : Plugin<Project> {
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
             // kotlin 2.0后，compose由kotlin自带
-            pluginManager.apply(libs.findPlugin("kotlin-compose").get().get().pluginId)
-            pluginManager.apply(libs.findPlugin("kotlin-serialization").get().get().pluginId)
+            pluginManager.apply(libs.getPlugin("kotlin-compose").pluginId)
+            pluginManager.apply(libs.getPlugin("kotlin-serialization").pluginId)
 
             // 必须在withPlugin中执行， 它是延迟执行的，但它非常安全，如果外部没有加载该插件，它只是不执行，而不会报错。
-            pluginManager.withPlugin(libs.findPlugin("android-application").get().get().pluginId) {
+            pluginManager.withPlugin(libs.getPlugin("android-application").pluginId) {
                 configureCompose(libs)
             }
-            pluginManager.withPlugin(libs.findPlugin("android-library").get().get().pluginId) {
+            pluginManager.withPlugin(libs.getPlugin("android-library").pluginId) {
                 configureCompose(libs)
             }
         }
@@ -39,7 +40,7 @@ class AndroidComposePlugin : Plugin<Project> {
 
             // kotlin 2.0后，这里必须丢弃
             /*composeOptions {
-                kotlinCompilerExtensionVersion = libs.findVersion("kotlinCompilerExtension").get().requiredVersion
+                kotlinCompilerExtensionVersion = libs.getVersionString("kotlinCompilerExtension")
             }*/
 
             packaging {

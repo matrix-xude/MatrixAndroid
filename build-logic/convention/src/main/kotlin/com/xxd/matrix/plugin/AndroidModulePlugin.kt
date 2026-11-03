@@ -2,6 +2,7 @@ package com.xxd.matrix.plugin
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.CommonExtension
+import com.xxd.matrix.plugin.tool.getPlugin
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
@@ -18,9 +19,9 @@ class AndroidModulePlugin : Plugin<Project> {
             val isModularize = findProperty("isModularize")?.toString()?.toBoolean() ?: false
 
             if (isModularize) {
-                pluginManager.apply(libs.findPlugin("android-application").get().get().pluginId)
+                pluginManager.apply(libs.getPlugin("android-application").pluginId)
             } else {
-                pluginManager.apply(libs.findPlugin("android-library").get().get().pluginId)
+                pluginManager.apply(libs.getPlugin("android-library").pluginId)
             }
 
             extensions.configure(CommonExtension::class.java) {

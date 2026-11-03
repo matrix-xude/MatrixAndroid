@@ -1,5 +1,6 @@
 package com.xxd.matrix.plugin
 
+import com.xxd.matrix.plugin.tool.getPlugin
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
@@ -17,12 +18,12 @@ class AndroidRouterPlugin : Plugin<Project> {
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
             // 1. 尝试应用 KSP（若外部已声明则跳过，若未声明则补上）
-            val kspPlugin = libs.findPlugin("ksp").get().get()
+            val kspPlugin = libs.getPlugin("ksp")
             pluginManager.apply(kspPlugin.pluginId)
 
             // 2. 必须在withPlugin中执行， 它是延迟执行的，但它非常安全，如果外部没有加载该插件，它只是不执行，而不会报错。
-            val appPluginId = libs.findPlugin("android-application").get().get().pluginId
-            val libPluginId = libs.findPlugin("android-library").get().get().pluginId
+            val appPluginId = libs.getPlugin("android-application").pluginId
+            val libPluginId = libs.getPlugin("android-library").pluginId
 
             pluginManager.withPlugin(appPluginId) {
                 configureDependencies(libs)

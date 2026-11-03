@@ -2,6 +2,8 @@ package com.xxd.matrix.plugin
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.CommonExtension
+import com.xxd.matrix.plugin.tool.getPlugin
+import com.xxd.matrix.plugin.tool.getVersionString
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -37,13 +39,13 @@ class AndroidCommonPlugin : Plugin<Project> {
             val extension = extensions.create<AndroidCommonExtension>("androidCommon")
             extension.includeCommon.convention(true)
 
-            pluginManager.apply(libs.findPlugin("kotlin-android").get().get().pluginId)
+            pluginManager.apply(libs.getPlugin("kotlin-android").pluginId)
 
             // 必须在withPlugin中执行， 它是延迟执行的，但它非常安全，如果外部没有加载该插件，它只是不执行，而不会报错。
-            pluginManager.withPlugin(libs.findPlugin("android-application").get().get().pluginId) {
+            pluginManager.withPlugin(libs.getPlugin("android-application").pluginId) {
                 configureAndroid(libs, extension)
             }
-            pluginManager.withPlugin(libs.findPlugin("android-library").get().get().pluginId) {
+            pluginManager.withPlugin(libs.getPlugin("android-library").pluginId) {
                 configureAndroid(libs, extension)
             }
         }
@@ -51,7 +53,7 @@ class AndroidCommonPlugin : Plugin<Project> {
 
     private fun Project.configureAndroid(libs: VersionCatalog, extension: AndroidCommonExtension) {
         extensions.configure(CommonExtension::class.java) {
-            compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
+            compileSdk = libs.getVersionString("compileSdk").toInt()
 
             // 【自动化 Namespace】基于目录结构生成唯一包名，如 feature :login -> com.xxd.login
             val modulePath = project.path.replace(":", ".").removePrefix(".")
@@ -65,7 +67,7 @@ class AndroidCommonPlugin : Plugin<Project> {
             resourcePrefix = "${project.name}_"
 
             defaultConfig {
-                minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
+                minSdk = libs.getVersionString("minSdk").toInt()
                 testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
             }
 
@@ -75,9 +77,9 @@ class AndroidCommonPlugin : Plugin<Project> {
              */
             if (this is ApplicationExtension) {
                 defaultConfig {
-                    targetSdk = libs.findVersion("targetSdk").get().requiredVersion.toInt()
-                    versionCode = libs.findVersion("versionCode").get().requiredVersion.toInt()
-                    versionName = libs.findVersion("versionName").get().requiredVersion
+                    targetSdk = libs.getVersionString("targetSdk").toInt()
+                    versionCode = libs.getVersionString("versionCode").toInt()
+                    versionName = libs.getVersionString("versionName")
                 }
             }
 
@@ -91,7 +93,7 @@ class AndroidCommonPlugin : Plugin<Project> {
                 }
             }
 
-            val javaVersionStr = libs.findVersion("javaVersion").get().requiredVersion
+            val javaVersionStr = libs.getVersionString("javaVersion")
             compileOptions {
                 sourceCompatibility = JavaVersion.toVersion(javaVersionStr)
                 targetCompatibility = JavaVersion.toVersion(javaVersionStr)
@@ -100,7 +102,7 @@ class AndroidCommonPlugin : Plugin<Project> {
             buildFeatures.viewBinding = true
         }
 
-        val jvmTargetStr = libs.findVersion("jvmTarget").get().requiredVersion
+        val jvmTargetStr = libs.getVersionString("jvmTarget")
         extensions.configure(KotlinAndroidProjectExtension::class.java) {
             /**
              * 这段代码的作用是 全局配置 Kotlin 编译器的 JVM 目标版本。简单来说，它告诉 Kotlin 编译器：“请把我的 Kotlin 代码编译成兼容 Java 17 虚拟机的字节码。”
