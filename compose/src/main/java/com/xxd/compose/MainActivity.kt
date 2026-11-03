@@ -96,7 +96,6 @@ val list = listOf(
     "PullToRefreshModifierDemo",
     "SideEffectAPIScreen",
     "CountDownTextDemo",
-    "NavigationDemo",
 )
 
 @Composable

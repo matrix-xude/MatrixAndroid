@@ -25,4 +25,6 @@ dependencies {
     // 4. matrix.android.module: 组件化配置
 
     // 在 :common 中，底层 api 了绝大部分依赖
+    implementation(libs.dagger)
+    ksp(libs.dagger.compiler)
 }

@@ -10,6 +10,24 @@ import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
+/**
+ * 包含一个基础的 Java + Kotlin Library 的插件
+ *
+ * 等同如下代码，版本号来自 libs.versions.toml
+ * plugins {
+ *     id("java-library")
+ *     alias(libs.plugins.kotlin.jvm)
+ * }
+ * java {
+ *     sourceCompatibility = JavaVersion.VERSION_11
+ *     targetCompatibility = JavaVersion.VERSION_11
+ * }
+ * kotlin {
+ *     compilerOptions {
+ *         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+ *     }
+ * }
+ */
 class JavaLibraryPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
@@ -36,7 +54,8 @@ class JavaLibraryPlugin : Plugin<Project> {
             }
 
             dependencies {
-                add("implementation", libs.findLibrary("kotlin-stdlib").get())
+                // kotlin-stdlib 已被 kotlin-jvm 插件自动引入，无需在此添加 dependencies 块
+//                add("implementation", libs.findLibrary("kotlin-stdlib").get())
             }
         }
     }
