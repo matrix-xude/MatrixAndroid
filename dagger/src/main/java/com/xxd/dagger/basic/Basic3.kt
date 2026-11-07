@@ -29,6 +29,7 @@ class AppCache @Inject constructor() {
     val timestamp = System.currentTimeMillis()
 }
 
+// 不加 @Singleton 直接报错，作用域必须相同才是调用(这就是所谓的“生命周期”)
 @Singleton
 @Component
 interface CacheBox {
