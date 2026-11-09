@@ -15,8 +15,6 @@ idea {
     }
 }
 
-group = "com.xxd.matrix.buildlogic"
-
 gradlePlugin {
     plugins {
         create("androidCommon") {

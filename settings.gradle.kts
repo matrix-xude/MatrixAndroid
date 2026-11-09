@@ -19,22 +19,22 @@ dependencyResolutionManagement {
         google()
         mavenCentral() // Kotlin 标准库主要托管在这里
         // ... 其他 maven 地址
-        maven { url "https://jitpack.io" }
-        maven { url "https://oss.jfrog.org/libs-snapshot" }
-        maven { url "https://s01.oss.sonatype.org/content/groups/public" }
+        maven { url = uri("https://jitpack.io") }
+        maven { url = uri("https://oss.jfrog.org/libs-snapshot") }
+        maven { url = uri("https://s01.oss.sonatype.org/content/groups/public") }
     }
 }
 
-rootProject.name = 'MatrixAndroid'
-include ':app'
-include ':thread'
-include ':common'
-include ':view'
-include ':apt-processor'
-include ':apt-annotation'
-include ':myself'
-include ':kt'
-include ':coroutine'
-include ':service'
-include ':compose'
-include ':dagger'
+rootProject.name = "MatrixAndroid"
+include(":app")
+include(":thread")
+include(":common")
+include(":view")
+include(":apt-processor")
+include(":apt-annotation")
+include(":myself")
+include(":kt")
+include(":coroutine")
+include(":service")
+include(":compose")
+include(":dagger")
