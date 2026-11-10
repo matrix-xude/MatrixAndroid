@@ -17,7 +17,7 @@ import com.xxd.common.BuildConfig
  *    date   : 2020/8/12
  *    desc   : 公共的Application，所有的module使用
  */
-class BaseApplication : Application() {
+open class BaseApplication : Application() {
 
     companion object {
         lateinit var application: BaseApplication

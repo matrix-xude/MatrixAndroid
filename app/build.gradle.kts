@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     id("matrix.android.common")
     id("matrix.android.router")
+    id("matrix.android.hilt")
 }
 
 android {

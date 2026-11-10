@@ -37,6 +37,10 @@ gradlePlugin {
             id = "matrix.java.library"
             implementationClass = "com.xxd.matrix.plugin.JavaLibraryPlugin"
         }
+        create("androidHilt") {
+            id = "matrix.android.hilt"
+            implementationClass = "com.xxd.matrix.plugin.AndroidHiltPlugin"
+        }
     }
 }
 
@@ -52,4 +56,5 @@ dependencies {
     compileOnly(libs.kotlin.gradle.plugin)
     compileOnly(libs.kotlin.compose.compiler.gradle.plugin)
     compileOnly(libs.ksp.gradle.plugin)
+    compileOnly(libs.hilt.gradle.plugin)
 }

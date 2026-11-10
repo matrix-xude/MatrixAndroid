@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     id("matrix.android.common")
     id("matrix.android.router")
+    id("matrix.android.hilt")
     id("kotlin-parcelize")
 }
 

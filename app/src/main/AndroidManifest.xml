@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:name="com.xxd.common.base.BaseApplication"
+        android:name=".MatrixApplication"
         android:allowBackup="true"
         android:icon="@mipmap/app_ic_launcher"
         android:label="@string/app_app_name"
