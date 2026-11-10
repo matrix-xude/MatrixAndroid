@@ -22,6 +22,7 @@ android {
 
     buildFeatures {
         aidl = true
+        buildConfig = true
         // viewBinding = true // 插件中已默认开启
     }
 

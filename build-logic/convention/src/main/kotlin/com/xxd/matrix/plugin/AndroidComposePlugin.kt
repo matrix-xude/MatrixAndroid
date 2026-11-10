@@ -52,8 +52,8 @@ class AndroidComposePlugin : Plugin<Project> {
 
         //  kotlin 2.2可以跳过“重组”;在 Compose 中，当状态发生变化时，系统会尝试重新运行函数。如果函数检测到输入的参数没有变化，它就可以直接“跳过”执行，保留上一次的结果。
         extensions.configure(ComposeCompilerGradlePluginExtension::class.java) {
-            // 开启强跳过模式
-            featureFlags.add(ComposeFeatureFlag.StrongSkipping)
+            // 开启强跳过模式,kotlin 2.0后默认开启
+//            featureFlags.add(ComposeFeatureFlag.StrongSkipping)
 
             // 配置报告输出路径
             // 使用 project.layout 获取构建目录
