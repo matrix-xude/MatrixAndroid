@@ -3,6 +3,7 @@ plugins {
     id("matrix.android.module")
     id("matrix.android.compose")
     id("matrix.android.router")
+    id("matrix.android.hilt")
     // 下面2个已经在 "matrix.android.compose" 中引入
 //    alias(libs.plugins.ksp)
 //    alias(libs.plugins.kotlin.serialization)
@@ -27,4 +28,5 @@ dependencies {
     // 在 :common 中，底层 api 了绝大部分依赖
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
+    implementation(libs.hilt.navigation.compose)
 }

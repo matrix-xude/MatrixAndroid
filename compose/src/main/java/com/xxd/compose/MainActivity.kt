@@ -51,7 +51,10 @@ import com.xxd.compose.ui.seek.RecomposeSeekScreen
 import com.xxd.compose.ui.seek.RememberSeek
 import com.xxd.compose.ui.seek.SnapShotDemoScreen
 import com.xxd.compose.ui.theme.MatrixAndroidTheme
+import com.xxd.compose.hilt.HiltDemoScreen
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // 现代做法：一行代码开启全屏边缘到边缘绘制，由 Compose Insets 处理内边距
@@ -77,6 +80,7 @@ class MainActivity : ComponentActivity() {
 }
 
 val list = listOf(
+    "HiltDemo",
     "NavigationDemo",
     "RememberSeek",
     "SnapShotSeek",
@@ -169,6 +173,9 @@ fun Greeting() {
         }
         composable("NavigationDemo") {
             NavigationDemoScreen()
+        }
+        composable("HiltDemo") {
+            HiltDemoScreen(onBackToMain = { navController.popBackStack() })
         }
     }
 }

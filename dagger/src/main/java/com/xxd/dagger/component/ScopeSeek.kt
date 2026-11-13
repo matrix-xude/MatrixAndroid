@@ -13,7 +13,7 @@ import javax.inject.Scope
  *    desc   : 探究 Scope 作用域的范围，在组合、父子 Component 之间是否共享
  *              1. 对于组合 dependencies ，组合之间作用域Scope无关系，被依赖的父Component需要显示提供 Carbon,
  *                  此 Carbon 的作用域由其父Component决定，是每次创建还是提供一个单例（当前代码有ScopeA作用域，所以提供的是单例）。
- *              2. 对于父子 @Subcomponent，子Component作用域Scope与 父Component的Scope无关
+ *              2. 对于父子Component，SubComponent 作用域Scope天然继承父Scope, SubComponent 可以把父Scope的依赖当作 参数、返回值 使用
  *
  *              Dagger 2 在编译期通过组件作用域分层校验算法（Component Scoping Rules Validation）对组件树进行严格的拓扑检查。如果规则被打破，编译期会直接中断并抛出编译错误。
  */
