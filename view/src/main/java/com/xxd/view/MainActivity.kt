@@ -9,6 +9,7 @@ import com.xxd.common.util.intent.IntentUtil
 import com.xxd.view.animator.AnimatorActivity
 import com.xxd.view.bigpic.BigPictureActivity
 import com.xxd.view.iconfont.IconFontActivity
+import com.xxd.view.lifecycle.LifecycleActivity
 import com.xxd.view.material.MaterialDesignActivity
 import com.xxd.view.myself.MyselfViewPagerActivity
 import com.xxd.view.recycler.RecyclerPagerActivity
@@ -20,13 +21,14 @@ class MainActivity : SimpleListActivity<String>() {
 
     private val mDataList = mutableListOf(
         "大图", // 0
-        "RecyclerView",
-        "系统的view",
-        "meter design",
+        "RecyclerView", // 1
+        "系统的view", // 2
+        "meter design", // 3
         "自定义的view", // 4
         "icon_font", // 5 阿里通用文本图案
         "第三方控件", // 6
-        "终章" // 7
+        "动画", // 7
+        "生命周期", // 8
     )
 
     override fun initView() {
@@ -51,6 +53,7 @@ class MainActivity : SimpleListActivity<String>() {
                 5 -> IntentUtil.startActivity<IconFontActivity>(this)
                 6 -> IntentUtil.startActivity<ThirdPagerActivity>(this)
                 7 -> IntentUtil.startActivity<AnimatorActivity>(this)
+                8 -> IntentUtil.startActivity<LifecycleActivity>(this)
             }
         }
     }
