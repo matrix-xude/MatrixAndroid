@@ -1,19 +1,11 @@
 package com.xxd.matrixandroid
 
 import android.os.Bundle
-import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import com.therouter.TheRouter
 import com.xxd.matrixandroid.databinding.AppActivityMainBinding
-import com.xxd.matrixandroid.di.HiltSampleService
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
-@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-
-    @Inject
-    lateinit var sampleService: HiltSampleService
 
 //    @Autowired
 //    lateinit var viewProvider: IViewProvide
@@ -25,7 +17,6 @@ class MainActivity : AppCompatActivity() {
         viewBinding = AppActivityMainBinding.inflate(layoutInflater)
         setContentView(viewBinding.root)
         initListener()
-        Log.d("HiltTest", sampleService.getInfo())
     }
 
     private fun initListener() {
