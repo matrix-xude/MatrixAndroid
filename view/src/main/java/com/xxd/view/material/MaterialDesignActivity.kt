@@ -14,7 +14,7 @@ import com.xxd.view.material.tablayout.TabLayoutFragment
 @Route(path = "/view/activity/MaterialDesignActivity")
 class MaterialDesignActivity : SimpleSwitchFragmentActivity() {
 
-    private val dataList = listOf("tabLayout", "FlexboxLayout", "", "", "", "", "")
+    private val dataList = listOf("tabLayout", "FlexboxLayout",)
     override fun getDataList(): Collection<String> {
         return dataList
     }

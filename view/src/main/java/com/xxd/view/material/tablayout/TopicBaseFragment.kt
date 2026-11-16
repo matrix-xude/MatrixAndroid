@@ -5,6 +5,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleEventObserver
 import com.orhanobut.logger.Logger
 import com.xxd.common.base.fragment.BaseFragment
 import com.xxd.common.extend.binding
@@ -28,15 +31,34 @@ class TopicBaseFragment(private val index: Int) : BaseFragment() {
         return viewBinding.root
     }
 
+    override fun initView() {
+        super.initView()
+        /*查看Fragment的生命周期, 在ViewPager2的FragmentStateAdapter中使用
+          只能查看到 ON_CREATE,ON_START,ON_RESUME,ON_PAUSE,剩余2个无法监听到，可能是ON_STOP之后直接销毁了Fragment，导致该lifecycle被回收了
+          不在前台时处于ON_PAUSE
+        */
+        lifecycle.addObserver(object : LifecycleEventObserver {
+            override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+                Logger.t("lifecycle").d("Fragment$index 自身, Event $event")
+            }
+        })
+        // 查看View的生命周期，在ViewPager2的FragmentStateAdapter中使用与Fragment的生命周期一致
+        viewLifecycleOwner.lifecycle.addObserver(object : LifecycleEventObserver {
+            override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+                Logger.t("lifecycle").d("Fragment$index 的View, Event $event")
+            }
+        })
+    }
+
     @SuppressLint("SetTextI18n")
     override fun initDataLazy() {
         super.initDataLazy()
         viewBinding.tv1.text = "Amber $index"
-        Logger.d("我被调用了 Fragment $index")
+        Logger.d("Fragment$index, 执行 initDataLazy")
     }
 
     override fun initDataImmediately() {
         super.initDataImmediately()
-        Logger.d("initDataImmediately 我被调用了 Fragment $index")
+        Logger.d("Fragment$index, 执行 initDataImmediately")
     }
 }
