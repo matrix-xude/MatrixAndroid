@@ -10,16 +10,18 @@ import androidx.fragment.app.Fragment
  *    desc   : BaseFragment，不做任何业务逻辑,只确定Fragment的结构（可移植到任意app）
  *    1. 提供一个initView（）的空实现,可以覆写
  *    2. 提供3个initData()方法 1.立即加载；2.懒加载；3.每次界面可见都加载
- *    3. 提供一个当前是否可见（处于onStart状态）的方法
+ *    3. 提供一个当前是否可见的方法
  */
 abstract class BaseFragment : Fragment(), IFragmentInitData, IFragmentVisible {
 
-    private lateinit var initDataObserver: FragmentInitDataObserver
+    private val initDataObserver: FragmentInitDataObserver by lazy {
+        FragmentInitDataObserver(this, this)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initView()
-        initDataObserver = FragmentInitDataObserver(this, this)
+        initDataImmediately()
         viewLifecycleOwner.lifecycle.addObserver(initDataObserver)
     }
 
@@ -38,7 +40,15 @@ abstract class BaseFragment : Fragment(), IFragmentInitData, IFragmentVisible {
     override fun isVisibilityToUser(): Boolean {
         // isResumed: 确保处于活跃生命周期 (onResume 之后, onPause 之前)
         // isVisible: fragment.isVisible 内部逻辑：isAdded() && !isHidden() && view != null && view.windowToken != null
-        return isResumed && isVisible
+        if (!isResumed || !isVisible) return false
+
+        // 向上递归检查所有父级 Fragment，防止嵌套时父级被 hide 的情况
+        var parent = parentFragment
+        while (parent != null) {
+            if (parent.isHidden) return false
+            parent = parent.parentFragment
+        }
+        return true
     }
 
     /**
@@ -46,8 +56,6 @@ abstract class BaseFragment : Fragment(), IFragmentInitData, IFragmentVisible {
      */
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        if (::initDataObserver.isInitialized) {
-            initDataObserver.onHiddenChanged(hidden)
-        }
+        initDataObserver.onHiddenChanged(hidden)
     }
 }

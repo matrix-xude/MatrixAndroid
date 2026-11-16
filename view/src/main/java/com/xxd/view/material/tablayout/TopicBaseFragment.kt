@@ -36,6 +36,7 @@ class TopicBaseFragment(private val index: Int) : BaseFragment() {
         /*查看Fragment的生命周期, 在ViewPager2的FragmentStateAdapter中使用
           只能查看到 ON_CREATE,ON_START,ON_RESUME,ON_PAUSE,剩余2个无法监听到，可能是ON_STOP之后直接销毁了Fragment，导致该lifecycle被回收了
           不在前台时处于ON_PAUSE
+          原理为 (BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) 的概念，ViewPager2默认为transaction.setMaxLifecycle(currentFragment, Lifecycle.State.STARTED)
         */
         lifecycle.addObserver(object : LifecycleEventObserver {
             override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {

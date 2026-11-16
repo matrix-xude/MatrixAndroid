@@ -20,10 +20,6 @@ class FragmentInitDataObserver(
      */
     private var isLoadedData = false
 
-    override fun onCreate(owner: LifecycleOwner) {
-        initDataImmediately()
-    }
-
     override fun onResume(owner: LifecycleOwner) {
         checkAndInitData()
     }
@@ -38,7 +34,7 @@ class FragmentInitDataObserver(
     }
 
     private fun checkAndInitData() {
-        // 只有在 Fragment 处于 Resumed 状态且未隐藏时才触发加载
+        // 只有在 Fragment 处于 Resumed 状态且未隐藏时才触发加载，兼顾了show/hide 和 setMaxLifecycle 混用的复杂时序
         if (fragment.isResumed && !fragment.isHidden) {
             if (!isLoadedData) {
                 isLoadedData = true
