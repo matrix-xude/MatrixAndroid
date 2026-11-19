@@ -30,3 +30,6 @@ val DrawNav = FeatureNavGraph {
         MyCustomViewPreview()
     }
 }
+
+
+val DrawGraphs: List<FeatureNavGraph> = listOf(DrawNav)
