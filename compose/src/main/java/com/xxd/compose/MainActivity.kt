@@ -21,6 +21,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.xxd.compose.hilt.HiltGraphs
 import com.xxd.compose.hilt.HiltNavRoute
+import com.xxd.compose.mvi.MviGraphs
+import com.xxd.compose.mvi.MviNavRoute
 import com.xxd.compose.navigation.NavigationGraphs
 import com.xxd.compose.navigation.NavigationNavRoute
 import com.xxd.compose.structure.AppNavigator
@@ -30,8 +32,10 @@ import com.xxd.compose.structure.NavMenuItem
 import com.xxd.compose.structure.NavRoute
 import com.xxd.compose.structure.NavigationCommand
 import com.xxd.compose.theme.MatrixAndroidTheme
-import com.xxd.compose.ui.component.collapsing.CollapsingGraphs
-import com.xxd.compose.ui.component.collapsing.CollapsingNavRoute
+import com.xxd.compose.ui.basic.BasicGraphs
+import com.xxd.compose.ui.basic.BasicNavRoute
+import com.xxd.compose.ui.component.ComponentGraphRoute
+import com.xxd.compose.ui.component.ComponentGraphs
 import com.xxd.compose.ui.draw.DrawGraphs
 import com.xxd.compose.ui.draw.DrawNavRoute
 import com.xxd.compose.ui.effect.EffectGraphs
@@ -79,31 +83,35 @@ class MainActivity : ComponentActivity() {
 
 private val featureNavGraphs: List<FeatureNavGraph> = buildList {
     addAll(HiltGraphs)
+    addAll(MviGraphs)
     addAll(NavigationGraphs)
+    addAll(BasicGraphs)
     addAll(SeekGraphs)
     addAll(LazyGraphs)
     addAll(LayoutGraphs)
     addAll(DrawGraphs)
     addAll(GestureGraphs)
     addAll(ModifierGraphs)
-    addAll(CollapsingGraphs)
+    addAll(ComponentGraphs)
     addAll(ScrollGraphs)
     addAll(EffectGraphs)
 }
 
 // 一级页面入口（对应各个 Graphs；单 Nav 直接进 Nav 页，多 Nav 如 Scroll 先进入二级入口页）
 val homeEntries = listOf(
+    NavMenuItem("Basic", BasicNavRoute),
+    NavMenuItem("Seek", SeekNavRoute),
+    NavMenuItem("Layout阶段", LayoutNavRoute),
+    NavMenuItem("Draw阶段", DrawNavRoute),
+    NavMenuItem("Effect(副作用)", EffectNavRoute),
+    NavMenuItem("Modifier", ModifierNavRoute),
+    NavMenuItem("Gesture", GestureNavRoute),
+    NavMenuItem("Scroll", ScrollGraphRoute),
+    NavMenuItem("Lazy", LazyNavRoute),
     NavMenuItem("Hilt", HiltNavRoute),
     NavMenuItem("Navigation", NavigationNavRoute),
-    NavMenuItem("Seek", SeekNavRoute),
-    NavMenuItem("Lazy", LazyNavRoute),
-    NavMenuItem("Layout", LayoutNavRoute),
-    NavMenuItem("Draw", DrawNavRoute),
-    NavMenuItem("Gesture", GestureNavRoute),
-    NavMenuItem("Modifier", ModifierNavRoute),
-    NavMenuItem("Collapsing", CollapsingNavRoute),
-    NavMenuItem("Scroll", ScrollGraphRoute),
-    NavMenuItem("Effect", EffectNavRoute),
+    NavMenuItem("MVI", MviNavRoute),
+    NavMenuItem("Component(自定义组件)", ComponentGraphRoute),
 )
 
 @Composable

@@ -32,5 +32,3 @@ val CollapsingNav = FeatureNavGraph {
         NestedScrollDemoScreen()
     }
 }
-
-val CollapsingGraphs: List<FeatureNavGraph> = listOf(CollapsingNav)
