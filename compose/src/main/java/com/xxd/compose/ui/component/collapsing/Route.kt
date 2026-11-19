@@ -17,18 +17,25 @@ import kotlinx.serialization.Serializable
 data object CollapsingNavRoute : NavRoute
 
 @Serializable
-data object NestedScrollDemoRoute : NavRoute
+data object CollapsingLayoutDemoRoute : NavRoute
+
+@Serializable
+data object CollapsingModifierDemoRoute : NavRoute
 
 val CollapsingNav = FeatureNavGraph {
     composable<CollapsingNavRoute> { _ ->
         NavTabContainerScreen(
             title = "Collapsing",
             pages = listOf(
-                NavTabPage("NestedScrollDemoScreen") { NestedScrollDemoScreen() }
+                NavTabPage("Layout 封装") { CollapsingLayoutDemoScreen() },
+                NavTabPage("Modifier 组合") { CollapsingModifierDemoScreen() }
             )
         )
     }
-    composable<NestedScrollDemoRoute> { _ ->
-        NestedScrollDemoScreen()
+    composable<CollapsingLayoutDemoRoute> { _ ->
+        CollapsingLayoutDemoScreen()
+    }
+    composable<CollapsingModifierDemoRoute> { _ ->
+        CollapsingModifierDemoScreen()
     }
 }
