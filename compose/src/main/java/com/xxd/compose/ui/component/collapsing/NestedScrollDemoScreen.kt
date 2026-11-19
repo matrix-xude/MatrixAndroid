@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.modifier.nest
+package com.xxd.compose.ui.component.collapsing
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -38,7 +38,7 @@ import com.xxd.compose.R
  */
 
 @Composable
-fun NestScrollDemoScreen() {
+fun NestedScrollDemoScreen() {
     // 观察外部折叠进度，用于视差与渐隐
     var currentProgress by remember { mutableFloatStateOf(0f) }
     var headerOffSetPx by remember { mutableFloatStateOf(0f) }

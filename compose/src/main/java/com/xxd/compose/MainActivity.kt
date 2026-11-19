@@ -1,21 +1,20 @@
 package com.xxd.compose
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -27,31 +26,28 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.xxd.compose.activitys.FirstActivity
-import com.xxd.compose.activitys.SecondActivity
-import com.xxd.compose.activitys.ThirdActivity
 import com.xxd.compose.data.FakeData
+import com.xxd.compose.hilt.HiltDemoScreen
 import com.xxd.compose.navigation.NavigationDemoScreen
+import com.xxd.compose.theme.MatrixAndroidTheme
 import com.xxd.compose.ui.draw.DrawAPIDemoScreen
 import com.xxd.compose.ui.draw.FoldedCardDemoScreen
 import com.xxd.compose.ui.draw.MyCustomViewPreview
 import com.xxd.compose.ui.effect.CountDownTextDemo
 import com.xxd.compose.ui.effect.SideEffectAPIScreen
+import com.xxd.compose.ui.gesture.GestureEntrance
 import com.xxd.compose.ui.layout.LayoutAPIDemoScreen
 import com.xxd.compose.ui.layout.MyStaggeredGridLayoutTest
 import com.xxd.compose.ui.lazy.ExpandableLazyColumn
-import com.xxd.compose.ui.modifier.GestureEntrance
-import com.xxd.compose.ui.modifier.MySimpleNestScroll
-import com.xxd.compose.ui.modifier.ParallaxCoordinatorLayoutSample
+import com.xxd.compose.ui.scroll.nested.ParallaxCoordinatorLayoutSample
 import com.xxd.compose.ui.modifier.TestMyDraggableBadge
-import com.xxd.compose.ui.modifier.nest.NestScrollDemoScreen
-import com.xxd.compose.ui.modifier.nest.PullToRefreshModifierDemo
-import com.xxd.compose.ui.modifier.nest.PullToRefreshNestScrollDemoScreen
+import com.xxd.compose.ui.component.collapsing.NestedScrollDemoScreen
+import com.xxd.compose.ui.scroll.refresh.PullToRefreshModifierDemo
+import com.xxd.compose.ui.scroll.refresh.PullToRefreshDemo
+import com.xxd.compose.ui.scroll.nested.MySimpleNestScroll
 import com.xxd.compose.ui.seek.RecomposeSeekScreen
 import com.xxd.compose.ui.seek.RememberSeek
 import com.xxd.compose.ui.seek.SnapShotDemoScreen
-import com.xxd.compose.ui.theme.MatrixAndroidTheme
-import com.xxd.compose.hilt.HiltDemoScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -63,20 +59,18 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MatrixAndroidTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // A surface container using the 'background' color from the theme
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding),
-                        color = MaterialTheme.colorScheme.background
-                    ) {
-                        Greeting()
-                    }
+                Box(
+                    modifier = Modifier
+                        .padding()
+                        .background(color = MaterialTheme.colorScheme.background)
+                        .navigationBarsPadding()  // 消耗掉底部导航栏的高度（不处理状态栏高度，让页面内部自己决定是否消耗状态栏高度）
+                ) {
+                    Greeting()
                 }
             }
         }
     }
+
 }
 
 val list = listOf(
@@ -96,7 +90,7 @@ val list = listOf(
     "MySimpleNestScroll",
     "ParallaxCoordinatorLayoutSample",
     "NestScrollDemoScreen",
-    "PullToRefreshNestScrollDemoScreen",
+    "PullToRefreshDemo",
     "PullToRefreshModifierDemo",
     "SideEffectAPIScreen",
     "CountDownTextDemo",
@@ -133,7 +127,7 @@ fun Greeting() {
             LayoutAPIDemoScreen()
         }
         composable("MyStaggeredGridLayout") {
-            MyStaggeredGridLayoutTest(modifier = Modifier)
+            MyStaggeredGridLayoutTest()
         }
         composable("DrawAPI") {
             DrawAPIDemoScreen()
@@ -157,10 +151,10 @@ fun Greeting() {
             ParallaxCoordinatorLayoutSample()
         }
         composable("NestScrollDemoScreen") {
-            NestScrollDemoScreen()
+            NestedScrollDemoScreen()
         }
-        composable("PullToRefreshNestScrollDemoScreen") {
-            PullToRefreshNestScrollDemoScreen()
+        composable("PullToRefreshDemo") {
+            PullToRefreshDemo()
         }
         composable("PullToRefreshModifierDemo") {
             PullToRefreshModifierDemo()
@@ -189,21 +183,6 @@ fun HomeScreen(
     LazyColumn(
         modifier = Modifier.fillMaxSize()
     ) {
-        item {
-            CustomText(text = "First Activity") {
-                context.startActivity(Intent(context, FirstActivity::class.java))
-            }
-        }
-        item {
-            CustomText(text = "Second Activity") {
-                context.startActivity(Intent(context, SecondActivity::class.java))
-            }
-        }
-        item {
-            CustomText(text = "Third Activity") {
-                context.startActivity(Intent(context, ThirdActivity::class.java))
-            }
-        }
         items(items) { item ->
             CustomText(text = item) {
                 onItemClick(item)

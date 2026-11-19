@@ -3,9 +3,6 @@
 
     <application>
         <activity android:name=".MainActivity" />
-        <activity android:name=".activitys.FirstActivity"/>
-        <activity android:name=".activitys.SecondActivity"/>
-        <activity android:name=".activitys.ThirdActivity"/>
     </application>
 
 </manifest>

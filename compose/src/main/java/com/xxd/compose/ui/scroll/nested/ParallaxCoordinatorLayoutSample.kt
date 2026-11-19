@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.modifier
+package com.xxd.compose.ui.scroll.nested
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -117,7 +117,7 @@ fun ParallaxCoordinatorLayoutSample() {
         ) {
             // 背景图 & 视差 (Parallax 2x慢速上移) 和缩放
             Image(
-                painter = painterResource(id = R.drawable.compose_ic_launcher_background), // 替换成你的图片资源
+                painter = painterResource(id = R.drawable.compose_ic_launcher_background),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier

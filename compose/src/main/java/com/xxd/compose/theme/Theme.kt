@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.theme
+package com.xxd.compose.theme
 
 import android.app.Activity
 import android.os.Build
@@ -69,7 +69,7 @@ private val LightColorScheme = lightColorScheme(
 fun MatrixAndroidTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     customColors: CustomColors = CustomColors(),
     content: @Composable () -> Unit
 ) {

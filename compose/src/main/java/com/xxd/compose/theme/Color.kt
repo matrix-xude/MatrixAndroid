@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.theme
+package com.xxd.compose.theme
 
 import androidx.compose.ui.graphics.Color
 

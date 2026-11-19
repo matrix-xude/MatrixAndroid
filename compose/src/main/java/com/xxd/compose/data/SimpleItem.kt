@@ -5,7 +5,7 @@ package com.xxd.compose.data
  *    date   : 2026/9/15
  *    desc   : 简单的数据条目
  */
-class SimpleItem(
+data class SimpleItem(
     val id: Int,
     val name: String,
     val desc: String,

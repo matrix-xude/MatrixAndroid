@@ -31,7 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -39,7 +38,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,8 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.xxd.compose.data.FakeData
 import com.xxd.compose.data.SimpleItem
-import com.xxd.compose.ui.theme.CustomTheme
-import com.xxd.compose.ui.theme.MatrixAndroidTheme
+import com.xxd.compose.theme.CustomTheme
+import com.xxd.compose.theme.MatrixAndroidTheme
 import com.xxd.compose.util.ColorUtil
 import kotlinx.coroutines.launch
 

@@ -89,11 +89,11 @@ fun MyStaggeredGridLayout(modifier: Modifier = Modifier, columnCount: Int = 2, c
 
 
 @Composable
-fun MyStaggeredGridLayoutTest(modifier: Modifier) {
+fun MyStaggeredGridLayoutTest() {
 
     val list = rememberSaveable("MyStaggeredGridLayoutTest") { FakeData.fakeRandomStringList(30) }
 
-    MyStaggeredGridLayout(modifier, 3) {
+    MyStaggeredGridLayout(columnCount = 3) {
         list.forEach { str ->
             Column(
                 modifier = Modifier

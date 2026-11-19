@@ -39,8 +39,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.xxd.compose.ui.theme.CustomTheme
-import com.xxd.compose.ui.theme.MatrixAndroidTheme
+import com.xxd.compose.theme.CustomTheme
+import com.xxd.compose.theme.MatrixAndroidTheme
 import com.xxd.compose.util.ColorUtil
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
