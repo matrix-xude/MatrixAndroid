@@ -149,7 +149,7 @@ CompositionLocalProvider(LocalPagingUiConfig provides appPagingConfig) {
 
 | API | 说明 |
 | --- | --- |
-| `LoadMoreEffect(listState / gridState, loadMoreState, prefetchDistance = 3, enableLoadMoreIfNotFullPage = false, onLoadMore)` | 绑定至原生 `LazyListState` / `LazyGridState`，实现距底 N 条自动预加载与防抖去重 |
+| `LoadMoreEffect(listState / gridState, loadMoreState, enabled = true, prefetchDistance = 3, enableLoadMoreIfNotFullPage = false, onLoadMore)` | 绑定至原生 `LazyListState` / `LazyGridState`，实现距底 N 条自动预加载与防抖去重；`enabled = false` 时禁止触发，恢复为 `true` 后自动按当前状态重新评估 |
 | `LazyListScope.loadMoreFooter(state, onRetry, showNoMore = true, loadingContent, errorContent, noMoreContent)` | 在原生 `LazyColumn` 末尾追加分页 Footer（`Idle` 时不占位） |
 | `LazyGridScope.loadMoreFooter(...)` | 在原生 `LazyVerticalGrid` 末尾追加分页 Footer，自动占满整行 |
 | `PagingPlaceholderContainer(modifier, contentAlignment, content)` | 支持响应 `NestedScroll` 的整页占位容器 |
@@ -160,6 +160,7 @@ CompositionLocalProvider(LocalPagingUiConfig provides appPagingConfig) {
 | --- | --- | --- |
 | `pageState` | `PageState.Content` | 整页状态 |
 | `loadMoreState` | `LoadMoreState.Idle` | 分页加载状态 |
+| `loadMoreEnabled` | `true` | 是否允许触发加载更多（含滑动预加载与错误 Footer 重试）；下拉刷新时可传 `!isRefreshing`，恢复后自动重新评估 |
 | `prefetchDistance` | Column `3` / Grid `4` | 距离底部剩余 N 条时触发 `onLoadMore` |
 | `enableLoadMoreIfNotFullPage` | `false` | 数据不满一屏时是否允许自动触发加载更多 |
 | `showNoMoreWhenNotFullPage` | `false` | 数据不满一屏时是否显示“没有更多”Footer |

@@ -73,7 +73,7 @@ fun PullRefreshFullLinkDemoScreen() {
         if (isRefreshing) return
         isRefreshing = true
         scope.launch {
-            delay(1000)
+            delay(3000)
             refreshRound++
             items = (1..20).map { "三合一联动 · 第 $refreshRound 轮 · #$it" }
             loadMoreState = LoadMoreState.Idle
@@ -86,7 +86,7 @@ fun PullRefreshFullLinkDemoScreen() {
         if (loadMoreState == LoadMoreState.Loading) return
         loadMoreState = LoadMoreState.Loading
         scope.launch {
-            delay(800)
+            delay(2000)
             val start = items.size + 1
             items = items + (start until start + 15).map { "三合一联动 · 第 $refreshRound 轮 · #$it" }
             loadMoreState = if (items.size >= 50) LoadMoreState.NoMore else LoadMoreState.Idle
@@ -168,6 +168,8 @@ fun PullRefreshFullLinkDemoScreen() {
                     modifier = Modifier.fillMaxSize(),
                     pageState = if (selectedTab == 0) PageState.Content else PageState.Empty,
                     loadMoreState = loadMoreState,
+                    // 下拉刷新期间自动禁止触发上拉加载更多，刷新结束后自动恢复并重新评估当前位置
+                    loadMoreEnabled = !isRefreshing,
                     prefetchDistance = 3,
                     onLoadMore = { loadMore() }
                 ) {

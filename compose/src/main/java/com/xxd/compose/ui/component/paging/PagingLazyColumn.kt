@@ -29,6 +29,7 @@ fun PagingLazyColumn(
     modifier: Modifier = Modifier,
     pageState: PageState = PageState.Content,
     loadMoreState: LoadMoreState = LoadMoreState.Idle,
+    loadMoreEnabled: Boolean = true,
     listState: LazyListState = rememberLazyListState(),
     prefetchDistance: Int = 3,
     enableLoadMoreIfNotFullPage: Boolean = false,
@@ -72,6 +73,7 @@ fun PagingLazyColumn(
                 LoadMoreEffect(
                     listState = listState,
                     loadMoreState = loadMoreState,
+                    enabled = loadMoreEnabled,
                     prefetchDistance = prefetchDistance,
                     enableLoadMoreIfNotFullPage = enableLoadMoreIfNotFullPage,
                     onLoadMore = onLoadMore
@@ -93,7 +95,7 @@ fun PagingLazyColumn(
                 content()
                 loadMoreFooter(
                     state = loadMoreState,
-                    onRetry = onLoadMore,
+                    onRetry = if (loadMoreEnabled) onLoadMore else null,
                     showNoMore = showNoMoreWhenNotFullPage || isFullPage,
                     loadingContent = footerLoadingContent,
                     errorContent = footerErrorContent,

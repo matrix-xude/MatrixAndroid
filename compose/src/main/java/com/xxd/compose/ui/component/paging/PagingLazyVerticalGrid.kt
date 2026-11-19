@@ -27,6 +27,7 @@ fun PagingLazyVerticalGrid(
     modifier: Modifier = Modifier,
     pageState: PageState = PageState.Content,
     loadMoreState: LoadMoreState = LoadMoreState.Idle,
+    loadMoreEnabled: Boolean = true,
     gridState: LazyGridState = rememberLazyGridState(),
     prefetchDistance: Int = 4,
     enableLoadMoreIfNotFullPage: Boolean = false,
@@ -70,6 +71,7 @@ fun PagingLazyVerticalGrid(
                 LoadMoreEffect(
                     gridState = gridState,
                     loadMoreState = loadMoreState,
+                    enabled = loadMoreEnabled,
                     prefetchDistance = prefetchDistance,
                     enableLoadMoreIfNotFullPage = enableLoadMoreIfNotFullPage,
                     onLoadMore = onLoadMore
@@ -91,7 +93,7 @@ fun PagingLazyVerticalGrid(
                 content()
                 loadMoreFooter(
                     state = loadMoreState,
-                    onRetry = onLoadMore,
+                    onRetry = if (loadMoreEnabled) onLoadMore else null,
                     showNoMore = showNoMoreWhenNotFullPage || isFullPage,
                     loadingContent = footerLoadingContent,
                     errorContent = footerErrorContent,
