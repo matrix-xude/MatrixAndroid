@@ -8,6 +8,22 @@
 
 ---
 
+## 目录结构
+
+```text
+collapsing/
+├── CollapsingHeaderState.kt          # 底层：State & NestedScrollConnection
+├── CollapsingHeaderExtensions.kt     # 中层：collapsing... 语义化 Modifier 扩展
+├── CollapsingHeaderLayout.kt         # 高层：开箱即用折叠容器与 CollapsingHeaderScope
+├── Route.kt                          # 路由注册
+├── README.md                         # 本使用文档
+└── demo/
+    ├── CollapsingLayoutDemoScreen.kt   # 高层 CollapsingHeaderLayout 示例
+    └── CollapsingModifierDemoScreen.kt # 底层 State + 中层 Modifier 自由组合示例
+```
+
+---
+
 ## 一、快速上手：使用 `CollapsingHeaderLayout`（推荐）
 
 绝大多数页面（沉浸式大图 + 顶部导航栏 + 底部吸顶 TabBar + 列表）直接用 `CollapsingHeaderLayout` 即可，**无需手算任何高度与坐标**：
@@ -244,5 +260,5 @@ fun CollapsingHeaderLayout(
 3. **有限高度约束**：`CollapsingHeaderLayout` 必须在有限高度的父容器内使用（如 `Modifier.fillMaxSize()` 或明确高度），不能直接放在可无限延伸的 `verticalScroll` 内部。
 4. **作用域限制**：`.pin()` 与 `.sticky()` 标注了 `@LayoutScopeMarker`，只能直接写在 `header = { ... }` 的顶层子组件上，不可写在嵌套的 `Box`/`Row` 内部。
 5. **完整参考示例**：
-   - 容器封装示例：`CollapsingLayoutDemoScreen.kt`
-   - 自由组合示例：`CollapsingModifierDemoScreen.kt`
+   - 容器封装示例：`demo/CollapsingLayoutDemoScreen.kt`
+   - 自由组合示例：`demo/CollapsingModifierDemoScreen.kt`

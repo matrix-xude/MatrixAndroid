@@ -5,6 +5,8 @@ import com.xxd.compose.structure.FeatureNavGraph
 import com.xxd.compose.structure.NavRoute
 import com.xxd.compose.structure.NavTabContainerScreen
 import com.xxd.compose.structure.NavTabPage
+import com.xxd.compose.ui.component.collapsing.demo.CollapsingLayoutDemoScreen
+import com.xxd.compose.ui.component.collapsing.demo.CollapsingModifierDemoScreen
 import kotlinx.serialization.Serializable
 
 /**

@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.Density
  *    desc   : 高层：预装配容器 (Convenience Layout)
  *             自定义类似 CoordinateLayout 的支持嵌套滑动的效果
  *      附带功能：
- *      1. 支持嵌套滑动拖拽与惯性（见 CollapsingHeaderModifier.kt 中的 collapsingDraggable）
+ *      1. 支持嵌套滑动拖拽与惯性（见 CollapsingHeaderExtensions.kt 中的 collapsingDraggable）
  *      2. 支持顶部常驻吸顶 (.pin) 与底部跟随吸顶 (.sticky)，以及视差、渐隐/渐现等效果
  *      3. 状态与手势核心已拆分为底层 CollapsingHeaderState，支持脱离本容器自由组合
  */

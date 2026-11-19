@@ -1,6 +1,12 @@
-package com.xxd.compose.ui.component.collapsing
+package com.xxd.compose.ui.component.collapsing.demo
 
 import androidx.compose.foundation.Image
+import com.xxd.compose.ui.component.collapsing.CollapsingHeaderLayout
+import com.xxd.compose.ui.component.collapsing.collapsingDraggable
+import com.xxd.compose.ui.component.collapsing.collapsingFadeIn
+import com.xxd.compose.ui.component.collapsing.collapsingFadeOut
+import com.xxd.compose.ui.component.collapsing.collapsingParallax
+import com.xxd.compose.ui.component.collapsing.rememberCollapsingHeaderState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
