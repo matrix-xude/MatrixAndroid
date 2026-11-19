@@ -3,6 +3,8 @@ package com.xxd.compose.ui.modifier
 import androidx.navigation.compose.composable
 import com.xxd.compose.structure.FeatureNavGraph
 import com.xxd.compose.structure.NavRoute
+import com.xxd.compose.structure.NavTabContainerScreen
+import com.xxd.compose.structure.NavTabPage
 import kotlinx.serialization.Serializable
 
 /**
@@ -12,9 +14,20 @@ import kotlinx.serialization.Serializable
  */
 
 @Serializable
+data object ModifierNavRoute : NavRoute
+
+@Serializable
 data object TestMyDraggableBadgeRoute : NavRoute
 
 val ModifierNav = FeatureNavGraph {
+    composable<ModifierNavRoute> { _ ->
+        NavTabContainerScreen(
+            title = "Modifier",
+            pages = listOf(
+                NavTabPage("TestMyDraggableBadge") { TestMyDraggableBadge() }
+            )
+        )
+    }
     composable<TestMyDraggableBadgeRoute> { _ ->
         TestMyDraggableBadge()
     }

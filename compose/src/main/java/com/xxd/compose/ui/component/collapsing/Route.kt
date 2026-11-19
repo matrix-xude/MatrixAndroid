@@ -3,6 +3,8 @@ package com.xxd.compose.ui.component.collapsing
 import androidx.navigation.compose.composable
 import com.xxd.compose.structure.FeatureNavGraph
 import com.xxd.compose.structure.NavRoute
+import com.xxd.compose.structure.NavTabContainerScreen
+import com.xxd.compose.structure.NavTabPage
 import kotlinx.serialization.Serializable
 
 /**
@@ -12,9 +14,20 @@ import kotlinx.serialization.Serializable
  */
 
 @Serializable
+data object CollapsingNavRoute : NavRoute
+
+@Serializable
 data object NestedScrollDemoRoute : NavRoute
 
 val CollapsingNav = FeatureNavGraph {
+    composable<CollapsingNavRoute> { _ ->
+        NavTabContainerScreen(
+            title = "Collapsing",
+            pages = listOf(
+                NavTabPage("NestedScrollDemoScreen") { NestedScrollDemoScreen() }
+            )
+        )
+    }
     composable<NestedScrollDemoRoute> { _ ->
         NestedScrollDemoScreen()
     }

@@ -3,6 +3,8 @@ package com.xxd.compose.ui.draw
 import androidx.navigation.compose.composable
 import com.xxd.compose.structure.FeatureNavGraph
 import com.xxd.compose.structure.NavRoute
+import com.xxd.compose.structure.NavTabContainerScreen
+import com.xxd.compose.structure.NavTabPage
 import kotlinx.serialization.Serializable
 
 /**
@@ -12,6 +14,8 @@ import kotlinx.serialization.Serializable
  */
 
 @Serializable
+data object DrawNavRoute : NavRoute
+@Serializable
 data object DrawAPIRoute : NavRoute
 @Serializable
 data object FoldedCardRoute : NavRoute
@@ -20,6 +24,16 @@ data object MyCustomViewRoute : NavRoute
 
 // 直接内聚在当前页面文件中
 val DrawNav = FeatureNavGraph {
+    composable<DrawNavRoute> { _ ->
+        NavTabContainerScreen(
+            title = "Draw",
+            pages = listOf(
+                NavTabPage("DrawAPIDemoScreen") { DrawAPIDemoScreen() },
+                NavTabPage("FoldedCardDemoScreen") { FoldedCardDemoScreen() },
+                NavTabPage("MyCustomViewPreview") { MyCustomViewPreview() },
+            )
+        )
+    }
     composable<DrawAPIRoute> { _ ->
         DrawAPIDemoScreen()
     }
@@ -30,6 +44,5 @@ val DrawNav = FeatureNavGraph {
         MyCustomViewPreview()
     }
 }
-
 
 val DrawGraphs: List<FeatureNavGraph> = listOf(DrawNav)

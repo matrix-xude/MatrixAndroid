@@ -3,6 +3,8 @@ package com.xxd.compose.ui.gesture
 import androidx.navigation.compose.composable
 import com.xxd.compose.structure.FeatureNavGraph
 import com.xxd.compose.structure.NavRoute
+import com.xxd.compose.structure.NavTabContainerScreen
+import com.xxd.compose.structure.NavTabPage
 import kotlinx.serialization.Serializable
 
 /**
@@ -12,9 +14,20 @@ import kotlinx.serialization.Serializable
  */
 
 @Serializable
+data object GestureNavRoute : NavRoute
+
+@Serializable
 data object GestureEntranceRoute : NavRoute
 
 val GestureNav = FeatureNavGraph {
+    composable<GestureNavRoute> { _ ->
+        NavTabContainerScreen(
+            title = "Gesture",
+            pages = listOf(
+                NavTabPage("GestureEntrance") { GestureEntrance() }
+            )
+        )
+    }
     composable<GestureEntranceRoute> { _ ->
         GestureEntrance()
     }

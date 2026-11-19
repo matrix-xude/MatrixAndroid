@@ -3,6 +3,8 @@ package com.xxd.compose.ui.seek
 import androidx.navigation.compose.composable
 import com.xxd.compose.structure.FeatureNavGraph
 import com.xxd.compose.structure.NavRoute
+import com.xxd.compose.structure.NavTabContainerScreen
+import com.xxd.compose.structure.NavTabPage
 import kotlinx.serialization.Serializable
 
 /**
@@ -10,6 +12,9 @@ import kotlinx.serialization.Serializable
  *    date   : 2026/11/19
  *    desc   : Seek 原理探索页面路由
  */
+
+@Serializable
+data object SeekNavRoute : NavRoute
 
 @Serializable
 data object RememberSeekRoute : NavRoute
@@ -21,6 +26,16 @@ data object SnapShotSeekRoute : NavRoute
 data object RecomposeSeekRoute : NavRoute
 
 val SeekNav = FeatureNavGraph {
+    composable<SeekNavRoute> { _ ->
+        NavTabContainerScreen(
+            title = "Seek",
+            pages = listOf(
+                NavTabPage("RememberSeek") { RememberSeek() },
+                NavTabPage("SnapShotDemoScreen") { SnapShotDemoScreen() },
+                NavTabPage("RecomposeSeekScreen") { RecomposeSeekScreen() },
+            )
+        )
+    }
     composable<RememberSeekRoute> { _ ->
         RememberSeek()
     }
