@@ -9,6 +9,8 @@ import com.xxd.compose.ui.component.collapsing.CollapsingNav
 import com.xxd.compose.ui.component.collapsing.CollapsingNavRoute
 import com.xxd.compose.ui.component.paging.PagingNav
 import com.xxd.compose.ui.component.paging.PagingNavRoute
+import com.xxd.compose.ui.component.pullrefresh.PullRefreshNav
+import com.xxd.compose.ui.component.pullrefresh.PullRefreshNavRoute
 import kotlinx.serialization.Serializable
 
 /**
@@ -23,6 +25,7 @@ data object ComponentGraphRoute : NavRoute
 private val componentEntryItems = listOf(
     NavMenuItem("Collapsing", CollapsingNavRoute),
     NavMenuItem("Paging", PagingNavRoute),
+    NavMenuItem("PullRefresh", PullRefreshNavRoute),
 )
 
 val ComponentEntryNav = FeatureNavGraph {
@@ -34,4 +37,4 @@ val ComponentEntryNav = FeatureNavGraph {
     }
 }
 
-val ComponentGraphs: List<FeatureNavGraph> = listOf(ComponentEntryNav, CollapsingNav, PagingNav)
+val ComponentGraphs: List<FeatureNavGraph> = listOf(ComponentEntryNav, CollapsingNav, PagingNav, PullRefreshNav)
