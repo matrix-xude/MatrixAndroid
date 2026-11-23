@@ -25,6 +25,9 @@ data object SnapShotSeekRoute : NavRoute
 @Serializable
 data object RecomposeSeekRoute : NavRoute
 
+@Serializable
+data object CompositionLocalProviderSeekRoute : NavRoute
+
 val SeekNav = FeatureNavGraph {
     composable<SeekNavRoute> { _ ->
         NavTabContainerScreen(
@@ -33,6 +36,7 @@ val SeekNav = FeatureNavGraph {
                 NavTabPage("RememberSeek") { RememberSeek() },
                 NavTabPage("SnapShotDemoScreen") { SnapShotDemoScreen() },
                 NavTabPage("RecomposeSeekScreen") { RecomposeSeekScreen() },
+                NavTabPage("CompositionLocalProviderSeek") { CompositionLocalProviderSeekScreen() },
             )
         )
     }
@@ -44,6 +48,9 @@ val SeekNav = FeatureNavGraph {
     }
     composable<RecomposeSeekRoute> { _ ->
         RecomposeSeekScreen()
+    }
+    composable<CompositionLocalProviderSeekRoute> { _ ->
+        CompositionLocalProviderSeekScreen()
     }
 }
 
