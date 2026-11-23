@@ -18,18 +18,24 @@ data object GestureNavRoute : NavRoute
 
 @Serializable
 data object GestureEntranceRoute : NavRoute
+@Serializable
+data object ThreePassGestureDemo : NavRoute
 
 val GestureNav = FeatureNavGraph {
     composable<GestureNavRoute> { _ ->
         NavTabContainerScreen(
             title = "Gesture",
             pages = listOf(
-                NavTabPage("GestureEntrance") { GestureEntrance() }
+                NavTabPage("GestureEntrance") { GestureEntrance() },
+                NavTabPage("ThreePassGestureDemo") { ThreePassGestureDemo() }
             )
         )
     }
     composable<GestureEntranceRoute> { _ ->
         GestureEntrance()
+    }
+    composable<ThreePassGestureDemo> { _ ->
+        ThreePassGestureDemo()
     }
 }
 
