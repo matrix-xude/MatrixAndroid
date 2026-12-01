@@ -32,6 +32,9 @@ import com.xxd.compose.structure.NavMenuItem
 import com.xxd.compose.structure.NavRoute
 import com.xxd.compose.structure.NavigationCommand
 import com.xxd.compose.theme.MatrixAndroidTheme
+import com.xxd.compose.ui.animate.AnimateEntryNav
+import com.xxd.compose.ui.animate.AnimateGraphRoute
+import com.xxd.compose.ui.animate.AnimateGraphs
 import com.xxd.compose.ui.basic.BasicGraphs
 import com.xxd.compose.ui.basic.BasicNavRoute
 import com.xxd.compose.ui.component.ComponentGraphRoute
@@ -95,6 +98,7 @@ private val featureNavGraphs: List<FeatureNavGraph> = buildList {
     addAll(ComponentGraphs)
     addAll(ScrollGraphs)
     addAll(EffectGraphs)
+    addAll(AnimateGraphs)
 }
 
 // 一级页面入口（对应各个 Graphs；单 Nav 直接进 Nav 页，多 Nav 如 Scroll 先进入二级入口页）
@@ -112,6 +116,7 @@ val homeEntries = listOf(
     NavMenuItem("Navigation", NavigationNavRoute),
     NavMenuItem("MVI", MviNavRoute),
     NavMenuItem("Component(自定义组件)", ComponentGraphRoute),
+    NavMenuItem("Animate(动画)", AnimateGraphRoute),
 )
 
 @Composable
