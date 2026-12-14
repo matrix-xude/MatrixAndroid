@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.basic
+package com.xxd.compose.ui.beginner
 
 import androidx.navigation.compose.composable
 import com.xxd.compose.structure.FeatureNavGraph
@@ -10,16 +10,16 @@ import kotlinx.serialization.Serializable
 /**
  *    author : xxd
  *    date   : 2026/11/19
- *    desc   : Basic 基础组件页面路由
+ *    desc   : Beginner 基础组件页面路由
  */
 
 @Serializable
-data object BasicNavRoute : NavRoute
+data object BeginnerNavRoute : NavRoute
 
-val BasicNav = FeatureNavGraph {
-    composable<BasicNavRoute> { _ ->
+val BeginnerNav = FeatureNavGraph {
+    composable<BeginnerNavRoute> { _ ->
         NavTabContainerScreen(
-            title = "Basic",
+            title = "Beginner",
             pages = listOf(
                 // BasicLayout.kt
                 NavTabPage("RowTest") { RowTest() },
@@ -51,4 +51,4 @@ val BasicNav = FeatureNavGraph {
     }
 }
 
-val BasicGraphs: List<FeatureNavGraph> = listOf(BasicNav)
+val BeginnerGraphs: List<FeatureNavGraph> = listOf(BeginnerNav)

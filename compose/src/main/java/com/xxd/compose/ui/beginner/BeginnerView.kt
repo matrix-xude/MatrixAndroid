@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.basic
+package com.xxd.compose.ui.beginner
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

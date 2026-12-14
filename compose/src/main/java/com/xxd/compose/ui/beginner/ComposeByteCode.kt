@@ -1,4 +1,4 @@
-package com.xxd.compose.ui.basic
+package com.xxd.compose.ui.beginner
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
