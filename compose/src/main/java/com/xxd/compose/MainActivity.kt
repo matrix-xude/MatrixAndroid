@@ -34,6 +34,8 @@ import com.xxd.compose.structure.NavigationCommand
 import com.xxd.compose.theme.MatrixAndroidTheme
 import com.xxd.compose.ui.animate.AnimateGraphRoute
 import com.xxd.compose.ui.animate.AnimateGraphs
+import com.xxd.compose.ui.basic.BasicGraphRoute
+import com.xxd.compose.ui.basic.BasicGraphs
 import com.xxd.compose.ui.beginner.BeginnerGraphs
 import com.xxd.compose.ui.beginner.BeginnerNavRoute
 import com.xxd.compose.ui.component.ComponentGraphRoute
@@ -87,6 +89,7 @@ private val featureNavGraphs: List<FeatureNavGraph> = buildList {
     addAll(HiltGraphs)
     addAll(MviGraphs)
     addAll(NavigationGraphs)
+    addAll(BasicGraphs)
     addAll(BeginnerGraphs)
     addAll(SeekGraphs)
     addAll(LazyGraphs)
@@ -102,7 +105,8 @@ private val featureNavGraphs: List<FeatureNavGraph> = buildList {
 
 // 一级页面入口（对应各个 Graphs；单 Nav 直接进 Nav 页，多 Nav 如 Scroll 先进入二级入口页）
 val homeEntries = listOf(
-    NavMenuItem("Basic", BeginnerNavRoute),
+    NavMenuItem("Basic(基础组件)", BasicGraphRoute),
+    NavMenuItem("Beginner", BeginnerNavRoute),
     NavMenuItem("Seek", SeekNavRoute),
     NavMenuItem("Layout阶段", LayoutNavRoute),
     NavMenuItem("Draw阶段", DrawNavRoute),
